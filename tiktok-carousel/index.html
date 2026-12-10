@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Carousel Maker — 9:16 Slides in Seconds</title>
+<meta name="description" content="Turn your text into swipeable 9:16 TikTok carousel slides in seconds. Type one line per slide, pick a style, download every slide as a PNG — all in your browser, no upload.">
+<link rel="canonical" href="https://en.gxccz.com/tiktok-carousel/">
+<meta property="og:title" content="TikTok Carousel Maker — 9:16 Slides in Seconds">
+<meta property="og:description" content="Turn your text into swipeable 9:16 TikTok carousel slides in seconds. Free, no sign-up, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://en.gxccz.com/tiktok-carousel/">
+<style>
+  :root { --bg:#0d1016; --panel:#161b24; --panel2:#1d2432; --text:#f2f4f8; --muted:#9aa3b2; --gold:#f0b429; --border:#2a3242; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  a { color:var(--gold); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { max-width:1180px; margin:0 auto; padding:28px 20px 8px; }
+  header .back { font-size:14px; }
+  h1 { font-size:32px; line-height:1.2; margin:14px 0 8px; }
+  h1 span { color:var(--gold); }
+  .sub { color:var(--muted); max-width:640px; }
+  main { max-width:1180px; margin:0 auto; padding:20px; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+  @media (max-width:860px){ main{grid-template-columns:1fr;} }
+  .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; }
+  .panel h2 { font-size:16px; margin-bottom:12px; }
+  label.lbl { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  textarea { width:100%; min-height:220px; resize:vertical; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:12px; font:15px/1.6 inherit; font-family:inherit; }
+  textarea:focus { outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
+  .hint { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; }
+  .preset { border:2px solid var(--border); background:var(--panel2); color:var(--text); border-radius:10px; padding:8px 14px; cursor:pointer; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .preset .dot { width:14px; height:14px; border-radius:50%; display:inline-block; }
+  .preset.active { border-color:var(--gold); }
+  .cta-row { display:flex; align-items:center; gap:10px; margin-top:4px; }
+  .cta-row input[type="checkbox"] { width:18px; height:18px; accent-color:var(--gold); }
+  input[type="text"] { width:100%; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:15px; font-family:inherit; }
+  input[type="text"]:focus { outline:2px solid var(--gold); outline-offset:1px; }
+  input[type="text"]:disabled { opacity:.45; }
+  .btn { display:inline-block; border:none; border-radius:10px; padding:12px 20px; font-size:15px; font-weight:600; cursor:pointer; }
+  .btn-gold { background:var(--gold); color:#141414; }
+  .btn-gold:hover { background:#ffc93c; }
+  .btn-ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+  .btn-ghost:hover { border-color:var(--gold); }
+  .btn-small { padding:7px 12px; font-size:13px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .counter { font-size:14px; color:var(--muted); margin-top:14px; }
+  .counter b { color:var(--gold); }
+  #preview { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; }
+  .slide-card { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; }
+  .slide-card canvas { width:100%; height:auto; border-radius:8px; display:block; }
+  .slide-card .num { font-size:12.5px; color:var(--muted); margin:8px 0 6px; }
+  .empty { color:var(--muted); text-align:center; padding:40px 10px; font-size:14px; }
+  footer { max-width:1180px; margin:0 auto; padding:8px 20px 36px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://en.gxccz.com/">← Back to Tools</a>
+  <h1>TikTok <span>Carousel Maker</span></h1>
+  <p class="sub">Turn your text into swipeable 9:16 TikTok carousel slides in seconds. Type one line per slide, pick a style, download every slide as a PNG.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Editor">
+    <h2>Your text</h2>
+    <label class="lbl" for="input">One line / paragraph = one slide. The first line becomes the title slide.</label>
+    <textarea id="input" placeholder="5 habits that changed my mornings&#10;Wake up without your phone&#10;Drink a glass of water first&#10;Write down 3 priorities&#10;Move for 10 minutes&#10;End with something you enjoy">5 habits that changed my mornings
+Wake up without your phone
+Drink a glass of water first
+Write down 3 priorities
+Move for 10 minutes
+End with something you enjoy</textarea>
+    <p class="hint">Tip: keep each line short — one idea per slide reads best on TikTok.</p>
+
+    <label class="lbl">Style</label>
+    <div class="presets" id="presets">
+      <button type="button" class="preset active" data-style="dark"><span class="dot" style="background:#f0b429"></span>Dark</button>
+      <button type="button" class="preset" data-style="light"><span class="dot" style="background:#b7791f"></span>Light</button>
+      <button type="button" class="preset" data-style="gradient"><span class="dot" style="background:linear-gradient(135deg,#f0b429,#e64980)"></span>Gradient</button>
+      <button type="button" class="preset" data-style="minimal"><span class="dot" style="background:#5b8def"></span>Minimal</button>
+    </div>
+
+    <label class="lbl">Closing slide</label>
+    <div class="cta-row">
+      <input type="checkbox" id="ctaToggle" checked>
+      <label for="ctaToggle">Add a closing CTA slide</label>
+    </div>
+    <div style="margin-top:8px">
+      <input type="text" id="ctaText" value="Follow for more tips like this!" maxlength="80" aria-label="Closing slide text">
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-gold" id="downloadAll">Download all (.zip)</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">Clear text</button>
+    </div>
+    <p class="counter" id="counter"></p>
+  </section>
+
+  <section class="panel" aria-label="Preview">
+    <h2>Preview</h2>
+    <div id="preview"></div>
+  </section>
+</main>
+<footer>
+  <p>Privacy: everything runs in your browser — your text is never uploaded anywhere. See our <a href="https://gxccz.com/privacy/">Privacy Policy</a>.</p>
+</footer>
+<script src="assets/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
