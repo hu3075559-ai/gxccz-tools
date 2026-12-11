@@ -2,7 +2,7 @@
   'use strict';
 
   var W = 1080, H = 1920;
-  var PW = 270, PH = 480; // preview canvas size
+  var PW = 360, PH = 640; // preview canvas size (sharp on retina at thumbnail width)
 
   var STYLES = {
     dark: {
@@ -26,6 +26,8 @@
   var input = document.getElementById('input');
   var previewEl = document.getElementById('preview');
   var counterEl = document.getElementById('counter');
+  var editorCounterEl = document.getElementById('editorCounter');
+  var dlTopBtn = document.getElementById('dlTop');
   var ctaToggle = document.getElementById('ctaToggle');
   var ctaText = document.getElementById('ctaText');
   var downloadAllBtn = document.getElementById('downloadAll');
@@ -209,6 +211,15 @@
     ctx.restore();
   }
 
+  function setCounts(html, total) {
+    counterEl.innerHTML = html;
+    if (editorCounterEl) {
+      editorCounterEl.innerHTML = total
+        ? '<b>' + total + '</b> slide' + (total === 1 ? '' : 's') + ' ready to download'
+        : 'Nothing to export yet.';
+    }
+  }
+
   function renderPreview() {
     buildSlides();
     previewEl.innerHTML = '';
@@ -216,13 +227,13 @@
     if (total === 0) {
       var empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = 'Type something on the left to see your slides here.';
+      empty.textContent = 'Type something on the left and your slides will appear here.';
       previewEl.appendChild(empty);
-      counterEl.innerHTML = 'No slides yet.';
+      setCounts('No slides yet', 0);
       return;
     }
-    counterEl.innerHTML = '<b>' + total + '</b> slide' + (total === 1 ? '' : 's') +
-      ' · 1080 × 1920 px (9:16)';
+    setCounts('<b>' + total + '</b> slide' + (total === 1 ? '' : 's') +
+      ' &middot; 1080 &times; 1920 px', total);
     slides.forEach(function (slide, i) {
       var card = document.createElement('div');
       card.className = 'slide-card';
@@ -231,20 +242,41 @@
       canvas.height = PH;
       drawSlide(canvas.getContext('2d'), slide, total, PW / W);
       card.appendChild(canvas);
-      var label = document.createElement('div');
+
+      var meta = document.createElement('div');
+      meta.className = 'slide-meta';
+      var label = document.createElement('span');
       label.className = 'num';
       label.textContent = slide.kind === 'title' ? 'Title slide'
         : slide.kind === 'cta' ? 'Closing slide'
         : 'Slide ' + (slide.num + 1);
-      card.appendChild(label);
+      meta.appendChild(label);
+
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-ghost btn-small';
-      btn.textContent = 'Download PNG';
+      btn.className = 'btn btn-ghost';
+      btn.setAttribute('aria-label', 'Download ' + label.textContent + ' as PNG');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 4v10m0 0 4.5-4.5M12 14 7.5 9.5M5 19h14"/></svg><span>PNG</span>';
       btn.addEventListener('click', function () { downloadSlide(i); });
-      card.appendChild(btn);
+      meta.appendChild(btn);
+
+      card.appendChild(meta);
       previewEl.appendChild(card);
     });
+
+    // Closing tile: keeps the last grid row from ending in a hole and puts the
+    // bulk export next to the slides it exports.
+    var tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'allext';
+    tile.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11A2.5 2.5 0 0 0 20 18.5V16"/></svg>' +
+      '<span><b>Download all</b>' + total + ' slide' + (total === 1 ? '' : 's') + ' as a ZIP</span>';
+    tile.addEventListener('click', downloadAll);
+    previewEl.appendChild(tile);
   }
 
   function fullCanvas(i) {
@@ -276,7 +308,7 @@
   }
 
   function downloadAll() {
-    if (slides.length === 0) return;
+    if (slides.length === 0 || downloadAllBtn.disabled) return;
     if (typeof JSZip === 'undefined') {
       alert('Zip library failed to load. Please download slides one by one.');
       return;
@@ -314,6 +346,7 @@
   });
   ctaText.addEventListener('input', scheduleRender);
   downloadAllBtn.addEventListener('click', downloadAll);
+  if (dlTopBtn) dlTopBtn.addEventListener('click', downloadAll);
   clearBtn.addEventListener('click', function () {
     input.value = '';
     renderPreview();

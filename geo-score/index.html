@@ -77,9 +77,9 @@
   /* tool panel */
   .panel { max-width:760px; margin:8px auto 0; }
   form { display:flex; gap:10px; flex-wrap:wrap; }
-  input[type="url"] { flex:1; min-width:240px; background:#171b24; border:1px solid var(--line2); border-radius:10px;
+  #urlInput { flex:1; min-width:240px; background:#171b24; border:1px solid var(--line2); border-radius:10px;
     color:var(--ink); font-size:16px; padding:14px 16px; outline:none; }
-  input[type="url"]:focus { border-color:var(--gold); }
+  #urlInput:focus { border-color:var(--gold); }
   button { background:var(--gold); color:#0d1016; border:none; border-radius:10px; font-size:16px; font-weight:700;
     padding:14px 28px; cursor:pointer; }
   button:hover { background:#ffc93c; }
@@ -140,7 +140,23 @@
   .final a.go { display:inline-block; background:var(--gold); color:#0d1016; font-weight:700; padding:12px 26px; border-radius:999px; font-size:15px; }
   .final a.go:hover { background:#ffc93c; text-decoration:none; }
 
-  footer { border-top:1px solid var(--line); margin-top:56px; padding:28px 0 44px; color:var(--muted2); font-size:12.5px; text-align:center; }
+  /* ---- sample result + mid CTA (2026-12-11) ---- */
+  .sample { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:44px; align-items:center; }
+  .sample-copy h2 { font-size:clamp(22px,2.6vw,30px); line-height:1.35; letter-spacing:-.01em; margin:8px 0 14px; }
+  .sample-copy p { color:var(--muted); font-size:14.5px; line-height:1.8; margin:0 0 22px; }
+  .sample-copy a.go { display:inline-block; background:var(--gold); color:#0d1016; font-weight:700; padding:12px 26px; border-radius:999px; font-size:15px; }
+  .sample-copy a.go:hover { background:#ffc93c; text-decoration:none; }
+  .mock { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .mock-top { display:flex; align-items:center; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .mock-score { font-size:44px; font-weight:800; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .mock-meta b { display:block; font-size:13.5px; font-weight:600; }
+  .mock-meta span { display:block; margin-top:3px; font-size:12.3px; color:var(--muted2); word-break:break-all; }
+  .mock .item { margin:8px 0 0; padding:11px 13px; }
+  .mock .item-name { font-size:13.5px; }
+  .mock .item-detail { font-size:12.5px; line-height:1.55; }
+  .mock .rec { margin:10px 0 0; padding:10px 13px; font-size:12.8px; line-height:1.55; }
+  @media (max-width:900px){ .sample { grid-template-columns:1fr; gap:26px; } }
+  footer { max-width:1120px; margin:56px auto 0; padding:28px 20px 44px; border-top:1px solid var(--line); color:var(--muted2); font-size:12.5px; text-align:center; }
   .foot-line { line-height:2; }
   .foot-line a { color:var(--gold); }
   .foot-line.muted { color:#5d6577; }
@@ -175,7 +191,7 @@
   <div class="wrap in">
     <a class="back" href="https://en.gxccz.com/">← All tools</a>
     <a class="brand" href="https://en.gxccz.com/">gxccz <b>TOOLS</b></a>
-    <nav><a href="https://en.gxccz.com/guides/">Guides</a><a class="hide-m" href="https://gxccz.com/privacy/">Privacy</a></nav>
+    <nav><a href="https://en.gxccz.com/guides/">Guides</a><a class="hide-m" href="https://en.gxccz.com/privacy/">Privacy</a></nav>
   </div>
 </header>
 
@@ -194,10 +210,10 @@
 
   <div class="panel">
     <form id="checkForm">
-      <input type="url" id="urlInput" placeholder="https://example.com/your-page" required inputmode="url" autocomplete="off" aria-label="Page URL to check">
+      <input type="text" id="urlInput" spellcheck="false" autocapitalize="off" placeholder="example.com or example.com/page" required inputmode="url" autocomplete="off" aria-label="Page URL to check">
       <button type="submit" id="checkBtn">Check</button>
     </form>
-    <p class="hint">One fetch, on-page signals only. Nothing stored, nothing shared.</p>
+    <p class="hint">Paste any address — with or without https://. One fetch, on-page signals only. Nothing stored, nothing shared.</p>
 
     <div id="status" role="status"></div>
 
@@ -262,12 +278,56 @@
   </section>
 
   <section class="block">
+    <div class="sample">
+      <div class="sample-copy">
+        <div class="kicker">What comes back</div>
+        <h2>One score, the full checklist, three fixes</h2>
+        <p>The result is not a number on its own. Every check is listed as a pass or a fail with
+        the reason, and the three failing items are ordered by how much they cost you. Ten seconds
+        after you paste the URL, you know what to change and in which order.</p>
+        <a class="go" href="#checkForm">Check your own page &rarr;</a>
+      </div>
+      <div class="mock" aria-label="Example of a GEO Score result">
+        <div class="mock-top">
+          <div class="mock-score">68</div>
+          <div class="mock-meta">
+            <b>Good &mdash; two fixes away from strong</b>
+            <span>example.com/best-running-shoes</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="badge pass">&#10003;</div>
+          <div>
+            <div class="item-name">Crawlable by AI assistants</div>
+            <div class="item-detail">200 response in 0.4s. GPTBot and PerplexityBot are allowed in robots.txt.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="badge fail">&#10007;</div>
+          <div>
+            <div class="item-name">Structured data</div>
+            <div class="item-detail">No Article or FAQPage block found. Assistants have to guess what the page is.</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="badge fail">&#10007;</div>
+          <div>
+            <div class="item-name">Quotable answers</div>
+            <div class="item-detail">No question-and-answer block. Add four Q&amp;As in the page body, not in an image.</div>
+          </div>
+        </div>
+        <div class="rec"><b>Fix first:</b> add Article structured data with a dateModified, then a visible FAQ block below the intro.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
     <div class="sec-head">
       <div>
         <div class="kicker">Questions</div>
         <h2>What people ask before checking</h2>
       </div>
-      <p class="sec-desc">Short answers to the four questions that come up most often. If yours is not here, the check itself usually makes it obvious.</p>
+      <p class="sec-desc">The four questions that come up most often, answered plainly. If yours is not here, the check itself usually makes it obvious.</p>
     </div>
     <div class="faq">
       <div>
@@ -299,7 +359,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-line">© 2026 gxccz.com · <a href="https://en.gxccz.com/">All tools</a> · <a href="https://en.gxccz.com/guides/">Guides</a> · <a href="https://gxccz.com/privacy/">Privacy</a></div>
+    <div class="foot-line">© 2026 gxccz.com · <a href="https://en.gxccz.com/">All tools</a> · <a href="https://en.gxccz.com/guides/">Guides</a> · <a href="https://en.gxccz.com/privacy/">Privacy</a></div>
     <div class="foot-line muted">Contact: <a href="mailto:hello@gxccz.com">hello@gxccz.com</a> (refunds, device changes, restoring access)</div>
   </div>
 </footer>
@@ -321,26 +381,61 @@
     return 'Mostly invisible to AI search — start with the basics.';
   }
 
+  // Accept whatever people paste: "example.com", "www.example.com/page",
+  // "//example.com", or a full URL. Returns candidate URLs to try in order.
+  function normalizeCandidates(raw) {
+    var u = (raw || '').trim().replace(/\s+/g, '');
+    if (!u) return [];
+    if (u.indexOf('//') === 0) u = 'https:' + u;
+    var hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(u);
+    var base = hasScheme ? u : 'https://' + u;
+    var out = [];
+    try {
+      var p = new URL(base);
+      if (!p.hostname || p.hostname.indexOf('.') === -1) return [];
+      out.push(p.href);
+      if (!hasScheme) out.push(new URL('http://' + u).href);
+    } catch (e) {
+      return [];
+    }
+    return out;
+  }
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var url = input.value.trim();
-    if (!url) return;
+    var candidates = normalizeCandidates(input.value);
+    if (!candidates.length) {
+      statusEl.className = 'error';
+      statusEl.textContent = 'Enter a domain or a full address — for example example.com/page';
+      return;
+    }
     btn.disabled = true;
     btn.textContent = 'Checking…';
     statusEl.className = '';
-    statusEl.textContent = 'Fetching and analysing ' + url + ' …';
     resultsEl.style.display = 'none';
 
     try {
-      var res = await fetch('api/score', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: url })
-      });
-      var data = await res.json().catch(function () { return null; });
-      if (!res.ok || !data || typeof data.score !== 'number') {
-        throw new Error((data && data.error) || ('Request failed (HTTP ' + res.status + ')'));
+      var data = null, url = candidates[0], lastErr = null;
+      for (var ci = 0; ci < candidates.length; ci++) {
+        statusEl.textContent = 'Fetching and analysing ' + candidates[ci] + ' …';
+        try {
+          var res = await fetch('api/score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: candidates[ci] })
+          });
+          var body = await res.json().catch(function () { return null; });
+          if (res.ok && body && typeof body.score === 'number') {
+            data = body;
+            url = candidates[ci];
+            break;
+          }
+          lastErr = new Error((body && body.error) || ('Request failed (HTTP ' + res.status + ')'));
+        } catch (err) {
+          lastErr = err;
+        }
       }
+      if (!data) throw (lastErr || new Error('Request failed'));
       document.getElementById('scoreNum').textContent = data.score;
       lastScore = data.score;
       document.getElementById('scoreVerdict').textContent = verdict(data.score);
