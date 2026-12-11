@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEO Score — AI Search Visibility Checker</title>
-<meta name="description" content="Free AI search visibility checker. Enter a URL and get a 0–100 GEO score showing how findable the page is for ChatGPT, Perplexity and Google AI Overviews.">
+<title>GEO Score — Free AI Search Visibility Checker</title>
+<meta name="description" content="Paste any URL and get a 0–100 score showing how findable the page is for ChatGPT, Perplexity and Google AI Overviews, with the 14 checks behind it and the fixes to make first.">
 <link rel="canonical" href="https://en.gxccz.com/geo-score/">
-<meta property="og:title" content="GEO Score — AI Search Visibility Checker">
-<meta property="og:description" content="Free check: how visible is your page to AI search engines? Get a 0–100 GEO score with actionable fixes.">
+<meta property="og:title" content="GEO Score — Free AI Search Visibility Checker">
+<meta property="og:description" content="Paste a URL, get a 0–100 score for how findable the page is to AI search, plus the 14 checks behind it. Free, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://en.gxccz.com/geo-score/">
 <script type="application/ld+json">
@@ -39,110 +39,270 @@
 }
 </script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0d1016; color: #e8eaf0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; min-height: 100vh; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  a { color: #f0b429; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .back { display: inline-block; margin-bottom: 28px; font-size: 14px; color: #9aa3b2; }
-  .back:hover { color: #f0b429; }
-  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.5px; }
-  h1 span { color: #f0b429; }
-  .sub { color: #9aa3b2; font-size: 18px; margin: 10px 0 28px; }
-  form { display: flex; gap: 10px; flex-wrap: wrap; }
-  input[type="url"] { flex: 1; min-width: 240px; background: #171b24; border: 1px solid #2a3040; border-radius: 10px; color: #e8eaf0; font-size: 16px; padding: 14px 16px; outline: none; }
-  input[type="url"]:focus { border-color: #f0b429; }
-  button { background: #f0b429; color: #0d1016; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; padding: 14px 28px; cursor: pointer; }
-  button:hover { background: #ffc93c; }
-  button:disabled { opacity: 0.6; cursor: wait; }
-  .hint { font-size: 13px; color: #6b7484; margin-top: 10px; }
-  #status { margin-top: 24px; color: #9aa3b2; }
-  #status.error { color: #ff7a7a; }
-  #results { display: none; margin-top: 28px; }
-  .score-card { background: #171b24; border: 1px solid #2a3040; border-radius: 14px; padding: 28px; text-align: center; }
-  .score-num { font-size: 72px; font-weight: 800; line-height: 1; color: #f0b429; }
-  .score-label { color: #9aa3b2; margin-top: 6px; }
-  .score-verdict { margin-top: 12px; font-size: 17px; font-weight: 600; }
-  .meta-line { margin-top: 8px; font-size: 13px; color: #6b7484; }
-  h2 { font-size: 20px; margin: 32px 0 12px; }
-  .item { display: flex; gap: 12px; background: #171b24; border: 1px solid #2a3040; border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; }
-  .badge { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
-  .badge.pass { background: #1d3a24; color: #4ade80; }
-  .badge.fail { background: #3a1d1d; color: #ff7a7a; }
-  .item-name { font-weight: 600; }
-  .item-detail { font-size: 14px; color: #9aa3b2; }
-  .rec { background: #171b24; border-left: 3px solid #f0b429; border-radius: 0 10px 10px 0; padding: 12px 16px; margin-bottom: 8px; font-size: 15px; }
-  .how { margin-top: 40px; border-top: 1px solid #2a3040; padding-top: 24px; }
-  .how h2 { margin-top: 0; }
-  .how p, .how li { color: #9aa3b2; font-size: 15px; }
-  .how ul { padding-left: 20px; }
-  .share-btn { margin-top: 18px; background: transparent; border: 1px solid #f0b429; color: #f0b429; padding: 12px 24px; font-size: 15px; }
-  .share-btn:hover { background: rgba(240, 180, 41, 0.12); }
-  .faq { margin-top: 40px; border-top: 1px solid #2a3040; padding-top: 24px; }
-  .faq h2 { margin-top: 0; }
-  .faq h3 { font-size: 16px; margin: 18px 0 4px; }
-  .faq p { color: #9aa3b2; font-size: 15px; }
-  footer { margin-top: 48px; border-top: 1px solid #2a3040; padding-top: 20px; font-size: 13px; color: #6b7484; }
-  footer a { color: #9aa3b2; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0d1016; --card:#161b26; --line:#262e40; --line2:#333d52;
+    --ink:#e8ecf4; --muted:#9aa5bd; --muted2:#6b7488; --gold:#f0b429; --gold2:#c9962a;
+  }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px;
+    -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  /* top bar */
+  .top { position:sticky; top:0; z-index:20; background:rgba(13,16,22,.88); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line); }
+  .top .in { display:flex; align-items:center; gap:14px; height:56px; }
+  .back { font-size:14px; color:var(--muted2); padding-right:14px; border-right:1px solid var(--line); }
+  .back:hover { color:var(--gold); text-decoration:none; }
+  .brand { font-size:16px; font-weight:700; color:var(--ink); }
+  .brand b { color:var(--gold); }
+  .top nav { margin-left:auto; display:flex; gap:20px; font-size:13.5px; color:var(--muted); }
+  .top nav a { color:var(--muted); }
+  .top nav a:hover { color:var(--gold); text-decoration:none; }
+
+  /* hero */
+  .hero { position:relative; padding:64px 0 48px; overflow:hidden; text-align:center; }
+  .hero::before { content:""; position:absolute; left:50%; top:-220px; transform:translateX(-50%);
+    width:900px; height:560px; background:radial-gradient(closest-side,rgba(240,180,41,.14),transparent 72%); pointer-events:none; }
+  .hero > * { position:relative; }
+  .eyebrow { display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+    border:1px solid rgba(240,180,41,.3); background:rgba(240,180,41,.09); padding:5px 14px; border-radius:999px; }
+  h1 { font-size:clamp(30px,4vw,48px); line-height:1.18; letter-spacing:-.02em; margin:20px auto 14px; max-width:820px; text-wrap:balance; }
+  h1 span { color:var(--gold); }
+  .sub { color:var(--muted); font-size:17px; max-width:640px; margin:0 auto; }
+
+  /* tool panel */
+  .panel { max-width:760px; margin:8px auto 0; }
+  form { display:flex; gap:10px; flex-wrap:wrap; }
+  input[type="url"] { flex:1; min-width:240px; background:#171b24; border:1px solid var(--line2); border-radius:10px;
+    color:var(--ink); font-size:16px; padding:14px 16px; outline:none; }
+  input[type="url"]:focus { border-color:var(--gold); }
+  button { background:var(--gold); color:#0d1016; border:none; border-radius:10px; font-size:16px; font-weight:700;
+    padding:14px 28px; cursor:pointer; }
+  button:hover { background:#ffc93c; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .hint { font-size:13px; color:var(--muted2); margin-top:10px; text-align:center; }
+  #status { margin-top:20px; color:var(--muted); text-align:center; font-size:14.5px; }
+  #status.error { color:#ff7a7a; }
+  #results { display:none; margin-top:28px; }
+  .score-card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:30px; text-align:center; }
+  .score-num { font-size:72px; font-weight:800; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .score-label { color:var(--muted); margin-top:6px; }
+  .score-verdict { margin-top:12px; font-size:17px; font-weight:600; }
+  .meta-line { margin-top:8px; font-size:13px; color:var(--muted2); word-break:break-all; }
+  .share-btn { margin-top:18px; background:transparent; border:1px solid var(--gold); color:var(--gold); padding:12px 24px; font-size:15px; }
+  .share-btn:hover { background:rgba(240,180,41,.12); }
+  h3.panel-h { font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); margin:30px 0 12px; font-weight:600; }
+  .item { display:flex; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:8px; }
+  .badge { flex-shrink:0; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; }
+  .badge.pass { background:#1d3a24; color:#4ade80; }
+  .badge.fail { background:#3a1d1d; color:#ff7a7a; }
+  .item-name { font-weight:600; }
+  .item-detail { font-size:14px; color:var(--muted); }
+  .rec { background:var(--card); border-left:3px solid var(--gold); border-radius:0 10px 10px 0; padding:12px 16px; margin-bottom:8px; font-size:15px; }
+
+  /* stats */
+  .stats { display:flex; margin:40px auto 0; max-width:640px; border-top:1px solid var(--line); padding-top:24px; }
+  .stats > div { flex:1; padding:0 20px; border-left:1px solid var(--line); }
+  .stats > div:first-child { border-left:0; }
+  .stats b { display:block; font-size:26px; line-height:1.3; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .stats span { font-size:12.5px; color:var(--muted2); }
+
+  /* sections */
+  section.block { padding:56px 0 0; border-top:1px solid var(--line); margin-top:56px; }
+  .sec-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:end; margin-bottom:26px; }
+  .kicker { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .sec-head h2 { font-size:clamp(22px,2.6vw,30px); line-height:1.35; letter-spacing:-.01em; }
+  .sec-desc { color:var(--muted); font-size:14.5px; text-wrap:pretty; }
+
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card .n { font-size:12px; letter-spacing:.12em; color:#4d566a; font-variant-numeric:tabular-nums; }
+  .card h3 { font-size:16.5px; font-weight:600; margin:10px 0 8px; color:var(--ink); }
+  .card p { font-size:14px; line-height:1.8; color:var(--muted); }
+  .band b { display:block; font-size:22px; color:var(--gold); font-variant-numeric:tabular-nums; margin-bottom:4px; }
+  .band span { font-size:13px; color:var(--muted2); display:block; margin-bottom:6px; }
+  .band p { font-size:13.5px; }
+
+  .faq { display:grid; grid-template-columns:1fr 1fr; gap:0 36px; }
+  .faq div { border-top:1px solid var(--line); padding:18px 0; }
+  .faq h3 { font-size:15.5px; font-weight:600; margin-bottom:6px; }
+  .faq p { font-size:14px; line-height:1.8; color:var(--muted); }
+
+  .final { margin:56px 0 0; padding:34px 32px; border:1px solid var(--line2); border-radius:18px; text-align:center;
+    background:linear-gradient(135deg,#161b26,#1f2736); }
+  .final h2 { font-size:22px; margin-bottom:8px; }
+  .final p { color:var(--muted); font-size:14.5px; margin-bottom:18px; }
+  .final a.go { display:inline-block; background:var(--gold); color:#0d1016; font-weight:700; padding:12px 26px; border-radius:999px; font-size:15px; }
+  .final a.go:hover { background:#ffc93c; text-decoration:none; }
+
+  footer { border-top:1px solid var(--line); margin-top:56px; padding:28px 0 44px; color:var(--muted2); font-size:12.5px; text-align:center; }
+  .foot-line { line-height:2; }
+  .foot-line a { color:var(--gold); }
+  .foot-line.muted { color:#5d6577; }
+
+  @media (max-width:900px){
+    .grid3, .grid4 { grid-template-columns:1fr 1fr; }
+    .sec-head { grid-template-columns:1fr; gap:10px; }
+    .sec-desc { text-align:left; }
+  }
+  @media (max-width:760px){
+    .hero { padding:44px 0 34px; }
+    .hero::before { width:520px; height:420px; }
+    h1 { font-size:30px; }
+    .sub { font-size:15.5px; }
+    .grid3, .grid4, .faq { grid-template-columns:1fr; }
+    .stats { flex-wrap:nowrap; max-width:100%; margin-top:28px; padding-top:20px; }
+    .stats > div { flex:1 1 0; padding:0 6px; }
+    .stats b { font-size:22px; }
+    .stats span { font-size:11.5px; display:block; line-height:1.5; }
+    .top nav a.hide-m { display:none; }
+    section.block { padding-top:40px; margin-top:40px; }
+    .final { padding:26px 20px; }
+    form { flex-direction:column; }
+    button { width:100%; }
+    .score-num { font-size:56px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="https://en.gxccz.com/">← Back to Tools</a>
-  <h1>GEO <span>Score</span></h1>
-  <p class="sub">AI Search Visibility Checker — free. See how well any page is set up to be found, cited and quoted by AI search engines.</p>
 
-  <form id="checkForm">
-    <input type="url" id="urlInput" placeholder="https://example.com/your-page" required inputmode="url" autocomplete="off">
-    <button type="submit" id="checkBtn">Check</button>
-  </form>
-  <p class="hint">We fetch the page once and check its on-page signals. No sign-up, no data stored.</p>
+<header class="top">
+  <div class="wrap in">
+    <a class="back" href="https://en.gxccz.com/">← All tools</a>
+    <a class="brand" href="https://en.gxccz.com/">gxccz <b>TOOLS</b></a>
+    <nav><a href="https://en.gxccz.com/guides/">Guides</a><a class="hide-m" href="https://gxccz.com/privacy/">Privacy</a></nav>
+  </div>
+</header>
 
-  <div id="status" role="status"></div>
+<main class="wrap">
 
-  <div id="results">
-    <div class="score-card">
-      <div class="score-num" id="scoreNum">–</div>
-      <div class="score-label">GEO Score / 100</div>
-      <div class="score-verdict" id="scoreVerdict"></div>
-      <div class="meta-line" id="scoreMeta"></div>
-      <button type="button" class="share-btn" id="shareBtn">Share your score</button>
+  <section class="hero">
+    <span class="eyebrow">Free · no sign-up</span>
+    <h1>How findable is your page <span>to AI search?</span></h1>
+    <p class="sub">Paste a URL. GEO Score fetches the page once, runs 14 on-page checks and returns a score out of 100 — plus the three fixes worth doing first.</p>
+    <div class="stats">
+      <div><b>14</b><span>on-page checks</span></div>
+      <div><b>0–100</b><span>one score</span></div>
+      <div><b>Free</b><span>no account</span></div>
     </div>
+  </section>
 
-    <h2>Checklist</h2>
-    <div id="items"></div>
+  <div class="panel">
+    <form id="checkForm">
+      <input type="url" id="urlInput" placeholder="https://example.com/your-page" required inputmode="url" autocomplete="off" aria-label="Page URL to check">
+      <button type="submit" id="checkBtn">Check</button>
+    </form>
+    <p class="hint">One fetch, on-page signals only. Nothing stored, nothing shared.</p>
 
-    <h2>Top recommendations</h2>
-    <div id="recs"></div>
+    <div id="status" role="status"></div>
+
+    <div id="results">
+      <div class="score-card">
+        <div class="score-num" id="scoreNum">–</div>
+        <div class="score-label">GEO Score / 100</div>
+        <div class="score-verdict" id="scoreVerdict"></div>
+        <div class="meta-line" id="scoreMeta"></div>
+        <button type="button" class="share-btn" id="shareBtn">Share your score</button>
+      </div>
+
+      <h3 class="panel-h">Checklist</h3>
+      <div id="items"></div>
+
+      <h3 class="panel-h">Top recommendations</h3>
+      <div id="recs"></div>
+    </div>
   </div>
 
-  <div class="how">
-    <h2>What is GEO?</h2>
-    <p>Generative Engine Optimization (GEO) is SEO for AI search. When someone asks ChatGPT, Perplexity or Google AI Overviews a question, the answer is built from pages the AI can find, understand and trust. GEO Score checks the on-page signals that matter most: clear titles and descriptions, structured data, a single H1, FAQ content, enough substantive text, and whether AI crawlers are allowed in robots.txt.</p>
-    <ul>
-      <li>80–100 — Strong. Your page is well set up for AI search.</li>
-      <li>60–79 — Good, with a few quick wins left on the table.</li>
-      <li>40–59 — Needs work. Fix the top recommendations first.</li>
-      <li>0–39 — Mostly invisible to AI search. Start with the basics.</li>
-    </ul>
-  </div>
+  <section class="block">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">What it measures</div>
+        <h2>A readiness check, not a ranking</h2>
+      </div>
+      <p class="sec-desc">The score answers one narrow question: if an AI assistant fetched this page right now, is it built so the content could be understood and quoted? It says nothing about traffic, backlinks or whether ChatGPT has cited you before.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="n">01</span>
+        <h3>Can it be fetched at all</h3>
+        <p>Status code, response time, and whether robots.txt lets AI crawlers in. A blocked crawler or a redirect chain ends the check before content matters.</p>
+      </div>
+      <div class="card">
+        <span class="n">02</span>
+        <h3>Can it be parsed</h3>
+        <p>One H1, a clear title and description, enough H2s to chunk the page, and structured data an assistant can read without guessing.</p>
+      </div>
+      <div class="card">
+        <span class="n">03</span>
+        <h3>Is there anything to quote</h3>
+        <p>Substantive body text and a visible question-and-answer block. A page with perfect markup and nothing to say scores well and gets cited never.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="faq">
-    <h2>Frequently asked questions</h2>
-    <h3>What is a free GEO audit?</h3>
-    <p>A free GEO audit checks how visible a page is to AI search engines. GEO Score fetches your URL and grades it 0–100 on the on-page signals AI answers rely on — titles, structured data, FAQ content, crawl access and more — then lists the top fixes. No sign-up, no cost.</p>
-    <h3>What does an AI search visibility checker do?</h3>
-    <p>An AI search visibility checker measures how easily AI assistants like ChatGPT, Perplexity and Google AI Overviews can find, understand and cite your page. GEO Score checks 14 signals — including whether AI crawlers are allowed, whether the page has structured data, and whether it has quotable FAQ content — and turns them into one score.</p>
-    <h3>How to check if ChatGPT can find my website?</h3>
-    <p>Paste your URL into GEO Score and run a check. It verifies that GPTBot is allowed in robots.txt, that the page has a clear title and description, structured data and enough substantive text for ChatGPT to quote — and tells you exactly what to fix if anything is missing.</p>
-    <h3>Is GEO Score really free?</h3>
-    <p>Yes. Every check is free, with no account and no sign-up. We fetch the URL you enter once to score it and store nothing.</p>
-  </div>
+  <section class="block">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Reading the number</div>
+        <h2>Four bands, four next actions</h2>
+      </div>
+      <p class="sec-desc">The score is a triage tool. What matters is not the exact number but which band you land in, because each band has a different first move.</p>
+    </div>
+    <div class="grid4">
+      <div class="card band"><b>80–100</b><span>Strong</span><p>Leave the technical layer alone. Work on depth and freshness instead.</p></div>
+      <div class="card band"><b>60–79</b><span>Good</span><p>Two or three items are failing. Fix them in one pass, then re-check.</p></div>
+      <div class="card band"><b>40–59</b><span>Needs work</span><p>Usually a missing structured-data block plus a weak heading structure.</p></div>
+      <div class="card band"><b>0–39</b><span>Mostly invisible</span><p>Start with the basics: can the page be fetched, and does it have a title?</p></div>
+    </div>
+  </section>
 
-  <footer>
-    Free tool by GXCCZ. We only fetch the URL you enter to score it — nothing is stored or shared. See our <a href="https://gxccz.com/privacy/">Privacy Policy</a>.
-  </footer>
-</div>
+  <section class="block">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Questions</div>
+        <h2>What people ask before checking</h2>
+      </div>
+      <p class="sec-desc">Short answers to the four questions that come up most often. If yours is not here, the check itself usually makes it obvious.</p>
+    </div>
+    <div class="faq">
+      <div>
+        <h3>What is a free GEO audit?</h3>
+        <p>A free GEO audit checks how visible a page is to AI search engines. GEO Score fetches your URL and grades it 0–100 on the on-page signals AI answers rely on — titles, structured data, FAQ content, crawl access and more — then lists the top fixes. No sign-up, no cost.</p>
+      </div>
+      <div>
+        <h3>What does an AI search visibility checker do?</h3>
+        <p>It measures how easily assistants like ChatGPT, Perplexity and Google AI Overviews can find, understand and cite your page. GEO Score checks 14 signals — crawler access, structured data, quotable FAQ content among them — and turns them into one score.</p>
+      </div>
+      <div>
+        <h3>How do I check whether ChatGPT can find my site?</h3>
+        <p>Paste the URL and run a check. It verifies that GPTBot is allowed in robots.txt, that the page has a clear title and description, structured data, and enough substantive text to quote — then tells you what to fix if something is missing.</p>
+      </div>
+      <div>
+        <h3>Is GEO Score really free?</h3>
+        <p>Yes. Every check is free, with no account and no sign-up. The page is fetched once to score it and nothing about it is stored.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Run it on a page you care about</h2>
+    <p>One URL, about ten seconds, no account. Start with the page you most want cited.</p>
+    <a class="go" href="#checkForm">Check a page free</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-line">© 2026 gxccz.com · <a href="https://en.gxccz.com/">All tools</a> · <a href="https://en.gxccz.com/guides/">Guides</a> · <a href="https://gxccz.com/privacy/">Privacy</a></div>
+    <div class="foot-line muted">Contact: <a href="mailto:hello@gxccz.com">hello@gxccz.com</a> (refunds, device changes, restoring access)</div>
+  </div>
+</footer>
 
 <script>
 (function () {
@@ -200,7 +360,7 @@
       (data.recommendations || []).forEach(function (r) {
         recsHtml += '<div class="rec">' + escapeHtml(r) + '</div>';
       });
-      document.getElementById('recs').innerHTML = recsHtml || '<p style="color:#9aa3b2">No recommendations — nice work.</p>';
+      document.getElementById('recs').innerHTML = recsHtml || '<p style="color:#9aa5bd">No recommendations — nice work.</p>';
 
       statusEl.textContent = '';
       resultsEl.style.display = 'block';
