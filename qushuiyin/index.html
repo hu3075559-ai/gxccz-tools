@@ -24,7 +24,7 @@
   "mainEntity": [
     {"@type":"Question","name":"这个图片去水印工具收费吗？","acceptedAnswer":{"@type":"Answer","text":"完全免费，没有次数限制，也不需要注册登录。所有处理都在你的浏览器里完成，不依赖任何付费接口。"}},
     {"@type":"Question","name":"图片会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。图片加载后只在你的浏览器内存中处理，涂抹、填充、导出全部在本地完成，页面不会把图片发送到任何服务器。处理完刷新页面即清空。"}},
-    {"@type":"Question","name":"能去掉什么样的水印？","acceptedAnswer":{"@type":"Answer","text":"纯色或渐变背景上的文字水印、半透明 Logo、平台角标、相机时间戳，用智能填充效果最好；背景有规律纹理时，用邻近克隆更自然；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。"}},
+    {"@type":"Question","name":"能去掉什么样的水印？","acceptedAnswer":{"@type":"Answer","text":"默认推荐的邻近克隆适用性最广，纯色、渐变或有规律纹理的背景都能试试；纯色背景上的文字水印、半透明 Logo、平台角标也可以切智能填充；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。"}},
     {"@type":"Question","name":"去水印的原理是什么？是 AI 修复吗？","acceptedAnswer":{"@type":"Answer","text":"不是生成式 AI 重建。智能填充是把水印周围像素的颜色向内扩散、补全被遮挡区域；邻近克隆是取旁边干净区域覆盖；模糊遮盖是降低水印的可辨识度。三种方式都不会凭空还原被水印盖住的原始画面，复杂画面请结合多种方式并配合裁剪使用。"}},
     {"@type":"Question","name":"支持哪些图片格式？导出的格式是什么？","acceptedAnswer":{"@type":"Answer","text":"支持 JPG、PNG、WebP 等浏览器可读取的图片格式，导出可选 PNG（无损）或 JPG（体积小）。为保证处理速度，超过 1600 像素的图片会先等比缩小再处理。"}},
     {"@type":"Question","name":"可以用它处理任何图片吗？","acceptedAnswer":{"@type":"Answer","text":"请仅对你拥有版权或已获授权的图片使用。去除他人作品的水印可能侵犯著作权，使用前请确认你有权处理该图片。"}}
@@ -194,11 +194,11 @@
     </div>
 
     <div class="modes">
-      <button class="mode on" data-mode="fill">智能填充（推荐）</button>
-      <button class="mode" data-mode="clone">邻近克隆</button>
+      <button class="mode" data-mode="fill">智能填充</button>
+      <button class="mode on" data-mode="clone">邻近克隆（推荐）</button>
       <button class="mode" data-mode="blur">模糊遮盖</button>
     </div>
-    <p class="hint" id="modeHint">智能填充：把水印周围像素的颜色向内扩散补全，适合纯色、渐变背景上的文字与角标。</p>
+    <p class="hint" id="modeHint">邻近克隆：把水印上方（越界取下方）同样高度的干净区域复制过来，适合有规律纹理的背景。</p>
 
     <div class="stage" id="stage">
       <div class="empty" id="empty"><b>还没有图片</b>点「选择图片」上传，或点「试用示例图」立即体验</div>
@@ -232,11 +232,11 @@
     <p class="sec-s">关于免费、隐私和效果，先看这里。</p>
     <div class="faq">
       <details open><summary>这个图片去水印工具收费吗？</summary><p>完全免费，没有次数限制，也不需要注册登录。所有处理都在你的浏览器里完成，不依赖任何付费接口。</p></details>
-      <details><summary>图片会上传到服务器吗？</summary><p>不会。图片加载后只在你的浏览器内存中处理，涂抹、填充、导出全部在本地完成，页面不会把图片发送到任何服务器。处理完刷新页面即清空。</p></details>
-      <details><summary>能去掉什么样的水印？</summary><p>纯色或渐变背景上的文字水印、半透明 Logo、平台角标、相机时间戳，用智能填充效果最好；背景有规律纹理时，用邻近克隆更自然；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。</p></details>
-      <details><summary>去水印的原理是什么？是 AI 修复吗？</summary><p>不是生成式 AI 重建。智能填充是把水印周围像素的颜色向内扩散、补全被遮挡区域；邻近克隆是取旁边干净区域覆盖；模糊遮盖是降低水印的可辨识度。三种方式都不会凭空还原被水印盖住的原始画面，复杂画面请结合多种方式并配合裁剪使用。</p></details>
-      <details><summary>支持哪些图片格式？导出的格式是什么？</summary><p>支持 JPG、PNG、WebP 等浏览器可读取的图片格式，导出可选 PNG（无损）或 JPG（体积小）。为保证处理速度，超过 1600 像素的图片会先等比缩小再处理。</p></details>
-      <details><summary>可以用它处理任何图片吗？</summary><p>请仅对你拥有版权或已获授权的图片使用。去除他人作品的水印可能侵犯著作权，使用前请确认你有权处理该图片。</p></details>
+      <details open><summary>图片会上传到服务器吗？</summary><p>不会。图片加载后只在你的浏览器内存中处理，涂抹、填充、导出全部在本地完成，页面不会把图片发送到任何服务器。处理完刷新页面即清空。</p></details>
+      <details open><summary>能去掉什么样的水印？</summary><p>默认推荐的邻近克隆适用性最广，纯色、渐变或有规律纹理的背景都能试试；纯色背景上的文字水印、半透明 Logo、平台角标也可以切智能填充；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。</p></details>
+      <details open><summary>去水印的原理是什么？是 AI 修复吗？</summary><p>不是生成式 AI 重建。智能填充是把水印周围像素的颜色向内扩散、补全被遮挡区域；邻近克隆是取旁边干净区域覆盖；模糊遮盖是降低水印的可辨识度。三种方式都不会凭空还原被水印盖住的原始画面，复杂画面请结合多种方式并配合裁剪使用。</p></details>
+      <details open><summary>支持哪些图片格式？导出的格式是什么？</summary><p>支持 JPG、PNG、WebP 等浏览器可读取的图片格式，导出可选 PNG（无损）或 JPG（体积小）。为保证处理速度，超过 1600 像素的图片会先等比缩小再处理。</p></details>
+      <details open><summary>可以用它处理任何图片吗？</summary><p>请仅对你拥有版权或已获授权的图片使用。去除他人作品的水印可能侵犯著作权，使用前请确认你有权处理该图片。</p></details>
     </div>
   </section>
 
@@ -253,7 +253,7 @@
   var img=$('img'), maskC=$('mask'), stage=$('stage'), dot=$('brushdot');
   var ictx=img.getContext('2d',{willReadFrequently:true});
   var mctx=maskC.getContext('2d');
-  var W=0,H=0, maskArr=null, mode='fill', tool='brush';
+  var W=0,H=0, maskArr=null, mode='clone', tool='brush';
   var radius=26, drawing=false, start=null, hasImage=false, processed=false;
   var undoStack=[];
 
