@@ -20,6 +20,19 @@ curl -sL https://en.gxccz.com/tiktok-carousel/assets/jszip.min.js -o tiktok-caro
 
 取回时间：2026-12-10。文件与当时线上正式版字节一致。
 
+## 新增工具（本项目新建，2026-12-14）
+
+| 路径 | 线上 URL | 文件 | 说明 |
+|---|---|---|---|
+| Fancy Text Generator | https://en.gxccz.com/fancy-text/ | `fancy-text/index.html` | 21 种 Unicode 花体字，纯前端零 API |
+| 图片去水印 | https://gxccz.com/qushuiyin/ | `qushuiyin/index.html` | 涂抹/框选 + 智能填充/邻近克隆/模糊遮盖，Canvas 本地处理不上传 |
+
+这两个是本项目从零新建的工具页（非从线上取回）：纯前端单文件，走各自站点源站静态目录直接上线，不依赖 Pages 项目。
+- en 站路径：`/opt/1panel/apps/openresty/openresty/www/sites/gxccz-en/<slug>/index.html`
+- 中文站路径：`/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/<slug>/index.html`
+- 两页 canonical 指向正式域名、含 FAQPage JSON-LD，首页卡片 + llms.txt 入口已加。
+- sitemap 由 hub-router worker 生成，源码 `gxccz-hub-router/src/index.js` 已加两条 URL，需 CF token `wrangler deploy` 才在公网生效（本机无凭据，待部署）。
+
 ## 部署说明（重要）
 
 - 本仓库**仅作源码备份与版本管理**，不配置自动部署。原有 Cloudflare Pages 项目仍在运行，`en.gxccz.com` 的子路径路由保持原样。

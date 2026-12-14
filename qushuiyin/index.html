@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片去水印 - 在线免费去除图片水印 | gxccz工具集</title>
+<meta name="description" content="免费的在线图片去水印工具：上传图片，涂抹或框选水印，智能填充一键去除。全程浏览器本地处理，图片不上传、无需注册、不限次数。支持 JPG、PNG、WebP，导出 PNG/JPG。">
+<link rel="canonical" href="https://gxccz.com/qushuiyin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gxccz 工具集">
+<meta property="og:title" content="图片去水印 · 在线免费 · 本地处理不上传">
+<meta property="og:description" content="涂抹水印区域，智能填充一键去除。图片不离开你的设备，免费无注册。">
+<meta property="og:url" content="https://gxccz.com/qushuiyin/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"这个图片去水印工具收费吗？","acceptedAnswer":{"@type":"Answer","text":"完全免费，没有次数限制，也不需要注册登录。所有处理都在你的浏览器里完成，不依赖任何付费接口。"}},
+    {"@type":"Question","name":"图片会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。图片加载后只在你的浏览器内存中处理，涂抹、填充、导出全部在本地完成，页面不会把图片发送到任何服务器。处理完刷新页面即清空。"}},
+    {"@type":"Question","name":"能去掉什么样的水印？","acceptedAnswer":{"@type":"Answer","text":"纯色或渐变背景上的文字水印、半透明 Logo、平台角标、相机时间戳，用智能填充效果最好；背景有规律纹理时，用邻近克隆更自然；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。"}},
+    {"@type":"Question","name":"去水印的原理是什么？是 AI 修复吗？","acceptedAnswer":{"@type":"Answer","text":"不是生成式 AI 重建。智能填充是把水印周围像素的颜色向内扩散、补全被遮挡区域；邻近克隆是取旁边干净区域覆盖；模糊遮盖是降低水印的可辨识度。三种方式都不会凭空还原被水印盖住的原始画面，复杂画面请结合多种方式并配合裁剪使用。"}},
+    {"@type":"Question","name":"支持哪些图片格式？导出的格式是什么？","acceptedAnswer":{"@type":"Answer","text":"支持 JPG、PNG、WebP 等浏览器可读取的图片格式，导出可选 PNG（无损）或 JPG（体积小）。为保证处理速度，超过 1600 像素的图片会先等比缩小再处理。"}},
+    {"@type":"Question","name":"可以用它处理任何图片吗？","acceptedAnswer":{"@type":"Answer","text":"请仅对你拥有版权或已获授权的图片使用。去除他人作品的水印可能侵犯著作权，使用前请确认你有权处理该图片。"}}
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-D42VZR6VMX");
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0e1116; --card:#171c26; --card2:#1b2130; --line:#262e40; --line2:#333d52;
+    --ink:#e8eaf0; --muted:#9aa3b5; --muted2:#6b7488; --gold:#f0c96a; --gold2:#d4a94e;
+  }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px;
+    -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  /* 顶栏 */
+  .top { position:sticky; top:0; z-index:30; background:rgba(14,17,22,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); }
+  .top .in { display:flex; align-items:center; gap:18px; height:56px; }
+  .top .back { font-size:13px; color:var(--muted2); white-space:nowrap; }
+  .top .back:hover { color:var(--gold); text-decoration:none; }
+  .logo { font-size:16px; font-weight:700; white-space:nowrap; }
+  .logo b { color:var(--gold); }
+  .top nav { margin-left:auto; display:flex; gap:20px; font-size:13.5px; color:var(--muted); }
+  .top nav a { color:var(--muted); }
+  .top nav a:hover { color:var(--gold); text-decoration:none; }
+
+  /* hero */
+  .hero { position:relative; padding:56px 0 34px; overflow:hidden; text-align:center; }
+  .hero::before { content:""; position:absolute; left:50%; top:-200px; transform:translateX(-50%);
+    width:900px; height:540px; background:radial-gradient(closest-side,rgba(240,201,106,.13),transparent 72%); pointer-events:none; }
+  .hero > * { position:relative; }
+  .eyebrow { display:inline-block; font-size:12px; letter-spacing:.16em; color:var(--gold);
+    border:1px solid rgba(240,201,106,.3); background:rgba(240,201,106,.09); padding:4px 13px; border-radius:999px; }
+  .hero h1 { font-size:clamp(27px,3.6vw,42px); line-height:1.32; margin:20px auto 14px; max-width:820px; text-wrap:balance; }
+  .hero h1 b { color:var(--gold); }
+  .hero .sub { color:var(--muted); font-size:16px; max-width:640px; margin:0 auto; text-wrap:pretty; }
+  .hero-stats { display:flex; margin:32px auto 0; max-width:640px; border-top:1px solid var(--line); padding-top:22px; }
+  .hero-stats > div { flex:1; padding:0 16px; border-left:1px solid var(--line); }
+  .hero-stats > div:first-child { border-left:0; }
+  .hero-stats b { display:block; font-size:23px; line-height:1.3; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .hero-stats span { font-size:12.5px; color:var(--muted2); }
+
+  /* 通用区块 */
+  section.blk { padding:34px 0; border-top:1px solid var(--line); }
+  .sec-t { font-size:20px; margin-bottom:6px; }
+  .sec-s { color:var(--muted2); font-size:13.5px; margin-bottom:22px; }
+
+  /* 工作台 */
+  .notice { font-size:12.5px; color:var(--muted); background:#141a24; border:1px solid var(--line);
+    border-radius:10px; padding:10px 14px; margin-bottom:18px; }
+  .notice b { color:var(--gold); }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+  .btn { border:1px solid var(--line2); background:#1a2029; color:var(--ink); font-size:14px;
+    padding:9px 15px; border-radius:9px; cursor:pointer; font-family:inherit; transition:.15s; }
+  .btn:hover { border-color:var(--gold2); }
+  .btn.pri { background:var(--gold); color:#241c07; border-color:var(--gold); font-weight:700; }
+  .btn.pri:hover { background:#f6d488; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .btn.sm { padding:6px 11px; font-size:13px; }
+  .tag { font-size:12px; color:var(--muted2); }
+  .sep { width:1px; height:22px; background:var(--line); margin:0 2px; }
+  .modes { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .mode { border:1px solid var(--line2); background:#1a2029; color:var(--muted);
+    padding:8px 14px; border-radius:9px; cursor:pointer; font-size:13.5px; font-family:inherit; }
+  .mode.on { border-color:var(--gold); color:var(--gold); background:rgba(240,201,106,.09); }
+  .hint { font-size:12.5px; color:var(--muted2); margin:6px 0 14px; }
+
+  .stage { position:relative; width:100%; border:1px solid var(--line2); border-radius:12px; overflow:hidden;
+    background:#0a0d12; min-height:280px; display:flex; align-items:center; justify-content:center; }
+  .stage canvas { display:block; max-width:100%; }
+  #img { width:100%; height:auto; }
+  #mask { position:absolute; left:0; top:0; width:100%; height:100%; cursor:crosshair; touch-action:none; }
+  .empty { color:var(--muted2); font-size:14px; text-align:center; padding:70px 20px; line-height:2; }
+  .empty b { color:var(--muted); display:block; font-size:16px; margin-bottom:4px; }
+  .brushdot { position:absolute; border:1.5px solid var(--gold); border-radius:50%; pointer-events:none; display:none; }
+
+  .res-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+  .ok { color:var(--gold); font-size:13.5px; }
+
+  /* 步骤 */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 20px; }
+  .step .n { font-size:12px; color:var(--gold2); letter-spacing:.14em; }
+  .step h3 { font-size:16px; margin:8px 0 8px; }
+  .step p { font-size:13.5px; color:var(--muted); line-height:1.85; }
+
+  /* FAQ */
+  .faq { display:grid; grid-template-columns:1fr 1fr; gap:14px 26px; }
+  .faq details { border:1px solid var(--line); border-radius:10px; background:var(--card); padding:14px 16px; }
+  .faq summary { cursor:pointer; font-size:14.5px; font-weight:600; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::before { content:"+"; color:var(--gold); font-weight:700; margin-right:9px; }
+  .faq details[open] summary::before { content:"−"; }
+  .faq p { color:var(--muted); font-size:13.5px; line-height:1.85; margin-top:10px; }
+
+  footer { border-top:1px solid var(--line); margin-top:30px; padding:28px 0 42px;
+    color:var(--muted2); font-size:12.5px; text-align:center; }
+  .foot-line { line-height:2; }
+  .foot-line a { color:var(--gold); }
+  .foot-line.muted { color:#5d6577; }
+
+  @media (max-width:820px){
+    .top nav { display:none; }
+    .steps { grid-template-columns:1fr; }
+    .faq { grid-template-columns:1fr; }
+  }
+  @media (max-width:600px){
+    .hero { padding:44px 0 28px; }
+    .hero-stats b { font-size:20px; }
+    .hero-stats span { font-size:11.5px; }
+    .top .back { font-size:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="in">
+      <a class="back" href="https://gxccz.com/">← 返回工具导航</a>
+      <a class="logo" href="https://gxccz.com/qushuiyin/">图片<b>去水印</b></a>
+      <nav><a href="#tool">开始使用</a><a href="#how">怎么用</a><a href="#faq">常见问题</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">在线免费 · 本地处理不上传</span>
+    <h1>图片上的水印，<br>涂抹一下就<b>去掉</b></h1>
+    <p class="sub">上传图片，涂抹或框选水印区域，智能填充一键去除。全程在浏览器里完成，图片不上传、不用注册、不限次数。</p>
+    <div class="hero-stats">
+      <div><b>0 元</b><span>免费无次数限制</span></div>
+      <div><b>0 上传</b><span>图片只在本地处理</span></div>
+      <div><b>3 种</b><span>填充 / 克隆 / 遮盖</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="tool">
+    <h2 class="sec-t">去水印工作台</h2>
+    <p class="sec-s">选图片 → 涂抹水印 → 选模式 → 去水印 → 下载。所有步骤都在本机完成。</p>
+    <div class="notice">请仅处理<b>你有权使用</b>的图片；去除他人作品水印可能侵犯著作权。本页面不上传、不保存你的任何图片。</div>
+
+    <div class="bar">
+      <input type="file" id="file" accept="image/*" hidden>
+      <button class="btn pri" id="pick">选择图片</button>
+      <button class="btn" id="demo">试用示例图</button>
+      <span class="sep"></span>
+      <button class="btn sm" id="toolBrush">画笔</button>
+      <button class="btn sm" id="toolRect">框选</button>
+      <span class="tag">笔刷</span>
+      <input type="range" id="radius" min="6" max="80" value="26" style="width:110px;accent-color:#f0c96a">
+      <span class="tag" id="radiusV">26px</span>
+      <span class="sep"></span>
+      <button class="btn sm" id="undo">撤销</button>
+      <button class="btn sm" id="clearMask">清除涂抹</button>
+    </div>
+
+    <div class="modes">
+      <button class="mode on" data-mode="fill">智能填充（推荐）</button>
+      <button class="mode" data-mode="clone">邻近克隆</button>
+      <button class="mode" data-mode="blur">模糊遮盖</button>
+    </div>
+    <p class="hint" id="modeHint">智能填充：把水印周围像素的颜色向内扩散补全，适合纯色、渐变背景上的文字与角标。</p>
+
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>还没有图片</b>点「选择图片」上传，或点「试用示例图」立即体验</div>
+      <canvas id="img" style="display:none"></canvas>
+      <canvas id="mask" style="display:none"></canvas>
+      <div class="brushdot" id="brushdot"></div>
+    </div>
+
+    <div class="res-bar">
+      <button class="btn pri" id="run" disabled>开始去水印</button>
+      <span class="tag" id="stat"></span>
+      <span class="sep"></span>
+      <button class="btn sm" id="dlPng" disabled>下载 PNG</button>
+      <button class="btn sm" id="dlJpg" disabled>下载 JPG</button>
+      <span class="ok" id="ok"></span>
+    </div>
+  </section>
+
+  <section class="blk" id="how">
+    <h2 class="sec-t">怎么用</h2>
+    <p class="sec-s">三步完成，第一次用建议先点「试用示例图」熟悉一下。</p>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3>涂抹水印区域</h3><p>用画笔在水印上来回涂抹，覆盖得越完整越好；方形角标可用框选。涂错了点「清除涂抹」重来，或用「撤销」回退上一步。</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3>选一个处理方式</h3><p>纯色/渐变背景选智能填充；有规律纹理选邻近克隆；只想让水印看不清选模糊遮盖。可以多次尝试，每次都能撤销。</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>导出保存</h3><p>效果满意后下载 PNG（无损）或 JPG（体积小）。大水印建议分小块多次填充，或处理后再裁剪掉边角残留。</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2 class="sec-t">常见问题</h2>
+    <p class="sec-s">关于免费、隐私和效果，先看这里。</p>
+    <div class="faq">
+      <details open><summary>这个图片去水印工具收费吗？</summary><p>完全免费，没有次数限制，也不需要注册登录。所有处理都在你的浏览器里完成，不依赖任何付费接口。</p></details>
+      <details><summary>图片会上传到服务器吗？</summary><p>不会。图片加载后只在你的浏览器内存中处理，涂抹、填充、导出全部在本地完成，页面不会把图片发送到任何服务器。处理完刷新页面即清空。</p></details>
+      <details><summary>能去掉什么样的水印？</summary><p>纯色或渐变背景上的文字水印、半透明 Logo、平台角标、相机时间戳，用智能填充效果最好；背景有规律纹理时，用邻近克隆更自然；只想让水印看不清，用模糊遮盖最快。水印越大、背景越复杂，越难做到完全无痕。</p></details>
+      <details><summary>去水印的原理是什么？是 AI 修复吗？</summary><p>不是生成式 AI 重建。智能填充是把水印周围像素的颜色向内扩散、补全被遮挡区域；邻近克隆是取旁边干净区域覆盖；模糊遮盖是降低水印的可辨识度。三种方式都不会凭空还原被水印盖住的原始画面，复杂画面请结合多种方式并配合裁剪使用。</p></details>
+      <details><summary>支持哪些图片格式？导出的格式是什么？</summary><p>支持 JPG、PNG、WebP 等浏览器可读取的图片格式，导出可选 PNG（无损）或 JPG（体积小）。为保证处理速度，超过 1600 像素的图片会先等比缩小再处理。</p></details>
+      <details><summary>可以用它处理任何图片吗？</summary><p>请仅对你拥有版权或已获授权的图片使用。去除他人作品的水印可能侵犯著作权，使用前请确认你有权处理该图片。</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-line">© 2026 gxccz.com 工具集 · <a href="https://gxccz.com/gongju/">工具介绍</a> · <a href="https://gxccz.com/privacy/">隐私与条款</a></div>
+    <div class="foot-line muted">客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（退款、换设备、恢复开通请发邮件）</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var img=$('img'), maskC=$('mask'), stage=$('stage'), dot=$('brushdot');
+  var ictx=img.getContext('2d',{willReadFrequently:true});
+  var mctx=maskC.getContext('2d');
+  var W=0,H=0, maskArr=null, mode='fill', tool='brush';
+  var radius=26, drawing=false, start=null, hasImage=false, processed=false;
+  var undoStack=[];
+
+  /* ---------- 纯像素修复算法（可单测） ---------- */
+  // 智能填充：Jacobi 迭代，把边界像素颜色向内扩散
+  function inpaintFill(data,w,h,mask,rounds){
+    var idx=[],i;
+    for(i=0;i<mask.length;i++){ if(mask[i]) idx.push(i); }
+    if(!idx.length) return data;
+    var src=data, dst=new Uint8ClampedArray(data), k,p,x,y,q,R,G,B,n,d;
+    for(var r=0;r<rounds;r++){
+      for(k=0;k<idx.length;k++){
+        p=idx[k]; x=p%w; y=(p/w)|0; R=G=B=0; n=0;
+        if(x>0){q=(p-1)*4;R+=src[q];G+=src[q+1];B+=src[q+2];n++;}
+        if(x<w-1){q=(p+1)*4;R+=src[q];G+=src[q+1];B+=src[q+2];n++;}
+        if(y>0){q=(p-w)*4;R+=src[q];G+=src[q+1];B+=src[q+2];n++;}
+        if(y<h-1){q=(p+w)*4;R+=src[q];G+=src[q+1];B+=src[q+2];n++;}
+        if(n){d=p*4;dst[d]=R/n;dst[d+1]=G/n;dst[d+2]=B/n;dst[d+3]=255;}
+      }
+      var t=src; src=dst; dst=t;
+    }
+    if(src!==data){ data.set(src); }
+    return data;
+  }
+  // 邻近克隆：从选区上方（越界则下方）等距区域复制像素
+  function inpaintClone(data,w,h,mask){
+    var copy=new Uint8ClampedArray(data), i,p,x,y,sy,sx,d,s;
+    var minx=w,maxx=0,miny=h,maxy=0,any=false;
+    for(i=0;i<mask.length;i++){ if(mask[i]){ p=i; x=p%w; y=(p/w)|0;
+      if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y; any=true; } }
+    if(!any) return data;
+    var bh=maxy-miny+1;
+    for(i=0;i<mask.length;i++){
+      if(!mask[i]) continue;
+      p=i; x=p%w; y=(p/w)|0;
+      sy=y-bh-4; if(sy<0) sy=y+bh+4;
+      sy=Math.max(0,Math.min(h-1,sy)); sx=Math.max(0,Math.min(w-1,x));
+      d=p*4; s=(sy*w+sx)*4;
+      data[d]=copy[s]; data[d+1]=copy[s+1]; data[d+2]=copy[s+2]; data[d+3]=255;
+    }
+    return data;
+  }
+  // 模糊遮盖：对选区做多轮 box blur
+  function inpaintBlur(data,w,h,mask,rounds){
+    var idx=[],i;
+    for(i=0;i<mask.length;i++){ if(mask[i]) idx.push(i); }
+    if(!idx.length) return data;
+    var src=data,dst=new Uint8ClampedArray(data);
+    for(var r=0;r<rounds;r++){
+      for(var k=0;k<idx.length;k++){
+        var p=idx[k],x=p%w,y=(p/w)|0,R=0,G=0,B=0,n=0,q;
+        for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++){
+          var nx=x+dx,ny=y+dy; if(nx<0||nx>=w||ny<0||ny>=h) continue;
+          q=(ny*w+nx)*4; R+=src[q];G+=src[q+1];B+=src[q+2];n++;
+        }
+        var d=p*4; dst[d]=R/n;dst[d+1]=G/n;dst[d+2]=B/n;dst[d+3]=255;
+      }
+      var t=src;src=dst;dst=t;
+    }
+    if(src!==data) data.set(src);
+    return data;
+  }
+  // 暴露给测试环境
+  window.__inpaint={fill:inpaintFill,clone:inpaintClone,blur:inpaintBlur};
+
+  /* ---------- 图片加载 ---------- */
+  function loadImage(src){
+    var im=new Image();
+    im.onload=function(){
+      var MAX=1600, sc=Math.min(1,MAX/Math.max(im.width,im.height));
+      W=Math.max(1,Math.round(im.width*sc)); H=Math.max(1,Math.round(im.height*sc));
+      img.width=W; img.height=H; maskC.width=W; maskC.height=H;
+      ictx.clearRect(0,0,W,H); ictx.drawImage(im,0,0,W,H);
+      maskArr=new Uint8Array(W*H);
+      hasImage=true; processed=false; undoStack=[];
+      $('empty').style.display='none'; img.style.display='block'; maskC.style.display='block';
+      $('run').disabled=false; $('ok').textContent=''; $('stat').textContent=W+'×'+H+' 像素';
+      redrawMask(); updateDL();
+    };
+    im.onerror=function(){ $('stat').textContent='图片读取失败，请换一张试试'; };
+    im.src=src;
+  }
+  $('file').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var fr=new FileReader(); fr.onload=function(){loadImage(fr.result);}; fr.readAsDataURL(f);
+    e.target.value='';
+  });
+  $('pick').addEventListener('click',function(){ $('file').click(); });
+  $('demo').addEventListener('click',function(){
+    var c=document.createElement('canvas'); c.width=900; c.height=560;
+    var g=c.getContext('2d'), grd=g.createLinearGradient(0,0,900,560);
+    grd.addColorStop(0,'#26405e'); grd.addColorStop(.55,'#3a5f7d'); grd.addColorStop(1,'#6b5170');
+    g.fillStyle=grd; g.fillRect(0,0,900,560);
+    g.fillStyle='rgba(255,255,255,.10)';
+    for(var i=0;i<7;i++){ g.beginPath(); g.arc(120+i*115,120+(i%3)*90,40+i*7,0,Math.PI*2); g.fill(); }
+    g.fillStyle='rgba(255,255,255,.9)'; g.font='bold 46px sans-serif';
+    g.fillText('示例图片',60,300); g.font='24px sans-serif'; g.fillText('用画笔涂抹右下角的水印试试',60,345);
+    g.fillStyle='rgba(255,255,255,.62)'; g.font='bold 30px sans-serif';
+    g.fillText('SAMPLE 水印',610,500);
+    g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(600,470,240,46);
+    g.fillStyle='rgba(255,255,255,.72)'; g.font='22px sans-serif'; g.fillText('SAMPLE 水印',610,501);
+    loadImage(c.toDataURL('image/png'));
+  });
+
+  /* ---------- 涂抹 / 框选 ---------- */
+  function redrawMask(){
+    mctx.clearRect(0,0,W,H);
+    if(!maskArr) return;
+    mctx.fillStyle='rgba(240,201,106,.42)';
+    var run=false,x=0;
+    for(var i=0;i<W*H;i++){
+      var on=maskArr[i]===1, px=i%W, py=(i/W)|0;
+      if(on&&!run){x=px;run=true;}
+      if((!on||px===W-1)&&run){
+        var ex=(on&&px===W-1)?px+1:px;
+        mctx.fillRect(x,py,ex-x,1); run=false;
+      }
+    }
+  }
+  function pos(e){
+    var r=maskC.getBoundingClientRect();
+    var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    var cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+    return {x:cx*(W/r.width), y:cy*(H/r.height)};
+  }
+  function paintAt(p){
+    var r=radius, x0=Math.max(0,Math.floor(p.x-r)), x1=Math.min(W-1,Math.ceil(p.x+r));
+    var y0=Math.max(0,Math.floor(p.y-r)), y1=Math.min(H-1,Math.ceil(p.y+r));
+    var r2=r*r;
+    for(var y=y0;y<=y1;y++) for(var x=x0;x<=x1;x++){
+      var dx=x-p.x,dy=y-p.y; if(dx*dx+dy*dy<=r2) maskArr[y*W+x]=1;
+    }
+    redrawMask();
+  }
+  function rectMask(a,b){
+    var x0=Math.max(0,Math.floor(Math.min(a.x,b.x))), x1=Math.min(W-1,Math.ceil(Math.max(a.x,b.x)));
+    var y0=Math.max(0,Math.floor(Math.min(a.y,b.y))), y1=Math.min(H-1,Math.ceil(Math.max(a.y,b.y)));
+    for(var y=y0;y<=y1;y++) for(var x=x0;x<=x1;x++) maskArr[y*W+x]=1;
+    redrawMask();
+  }
+  mctx.lineWidth=2; mctx.strokeStyle='#f0c96a';
+  function drawRectPreview(a,b){
+    redrawMask();
+    mctx.strokeRect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(b.x-a.x),Math.abs(b.y-a.y));
+  }
+  function down(e){
+    if(!hasImage) return; e.preventDefault(); drawing=true;
+    var p=pos(e); start=p;
+    if(tool==='brush') paintAt(p);
+  }
+  function move(e){
+    if(!hasImage) return;
+    var p=pos(e);
+    dot.style.display='block'; dot.style.left=(e.clientX-stage.getBoundingClientRect().left-radius)+'px';
+    dot.style.top=(e.clientY-stage.getBoundingClientRect().top-radius)+'px';
+    dot.style.width=dot.style.height=(radius*2*(stage.getBoundingClientRect().width/W))+'px';
+    if(!drawing) return; e.preventDefault();
+    if(tool==='brush') paintAt(p); else drawRectPreview(start,p);
+  }
+  function up(e){
+    if(!drawing) return; drawing=false;
+    if(tool==='rect'&&start){ var p=pos(e.changedTouches?{touches:e.changedTouches,clientX:0,clientY:0}:e);
+      if(e.changedTouches){p=pos({touches:e.changedTouches});} rectMask(start,p); }
+    start=null;
+  }
+  maskC.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  maskC.addEventListener('touchstart',down,{passive:false});
+  maskC.addEventListener('touchmove',function(e){e.preventDefault();move(e);},{passive:false});
+  window.addEventListener('touchend',up);
+  maskC.addEventListener('mouseleave',function(){dot.style.display='none';});
+
+  /* ---------- 工具切换与控件 ---------- */
+  $('toolBrush').addEventListener('click',function(){tool='brush';this.className='btn sm pri';
+    $('toolRect').className='btn sm';});
+  $('toolRect').addEventListener('click',function(){tool='rect';this.className='btn sm pri';
+    $('toolBrush').className='btn sm';});
+  $('toolBrush').className='btn sm pri';
+  $('radius').addEventListener('input',function(){radius=+this.value;$('radiusV').textContent=radius+'px';});
+  var hints={fill:'智能填充：把水印周围像素的颜色向内扩散补全，适合纯色、渐变背景上的文字与角标。',
+    clone:'邻近克隆：把水印上方（越界取下方）同样高度的干净区域复制过来，适合有规律纹理的背景。',
+    blur:'模糊遮盖：多轮模糊让水印文字看不清，不还原原画面，适合快速遮盖水印或隐私信息。'};
+  Array.prototype.forEach.call(document.querySelectorAll('.mode'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.mode'),function(x){x.className='mode';});
+      b.className='mode on'; mode=b.getAttribute('data-mode'); $('modeHint').textContent=hints[mode];
+    });
+  });
+  $('undo').addEventListener('click',function(){
+    if(!undoStack.length) return;
+    var d=undoStack.pop(); ictx.putImageData(new ImageData(new Uint8ClampedArray(d),W,H),0,0);
+    $('ok').textContent='已撤销上一步';
+  });
+  $('clearMask').addEventListener('click',function(){
+    if(!hasImage) return; maskArr=new Uint8Array(W*H); redrawMask(); $('ok').textContent='已清除涂抹';
+  });
+
+  /* ---------- 执行与导出 ---------- */
+  function snapshot(){ undoStack.push(new Uint8ClampedArray(ictx.getImageData(0,0,W,H).data)); }
+  function anyMask(){ if(!maskArr) return false; for(var i=0;i<maskArr.length;i++) if(maskArr[i]) return true; return false; }
+  $('run').addEventListener('click',function(){
+    if(!hasImage||!anyMask()){ $('ok').textContent='请先在图片上涂抹或框选水印区域'; return; }
+    snapshot();
+    var id=ictx.getImageData(0,0,W,H), data=id.data;
+    if(mode==='fill') inpaintFill(data,W,H,maskArr,90);
+    else if(mode==='clone') inpaintClone(data,W,H,maskArr);
+    else inpaintBlur(data,W,H,maskArr,4);
+    ictx.putImageData(id,0,0);
+    maskArr=new Uint8Array(W*H); redrawMask(); processed=true;
+    $('ok').textContent='处理完成，可下载或继续涂抹'; updateDL();
+  });
+  function updateDL(){ $('dlPng').disabled=!processed; $('dlJpg').disabled=!processed; }
+  function save(type,name){
+    if(!processed) return;
+    var a=document.createElement('a'); a.download=name; a.href=img.toDataURL(type,0.92); a.click();
+  }
+  $('dlPng').addEventListener('click',function(){save('image/png','qu-shuiyin.png');});
+  $('dlJpg').addEventListener('click',function(){save('image/jpeg','qu-shuiyin.jpg');});
+})();
+</script>
+</body>
+</html>
