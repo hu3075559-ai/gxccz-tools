@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fancy Text Generator — 50+ Unicode Font Styles, Free &amp; Instant</title>
+<meta name="description" content="Turn any text into 50+ fancy Unicode styles: bold, italic, cursive, glitch, zalgo, tiny, upside down, strikethrough, bubble and more. Free, instant, no sign-up. Type once, copy any style.">
+<link rel="canonical" href="https://en.gxccz.com/fancy-text/">
+<meta property="og:title" content="Fancy Text Generator — 50+ Unicode Font Styles">
+<meta property="og:description" content="Bold, cursive, glitch, zalgo, tiny, upside down and 45 more Unicode text styles. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://en.gxccz.com/fancy-text/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is a fancy text generator?","acceptedAnswer":{"@type":"Answer","text":"A fancy text generator converts ordinary letters into stylised Unicode characters — bold, italic, cursive, bubble, small caps and more. Because the output is real Unicode text (not an image or a font you must install), you can copy it and paste it almost anywhere: Instagram bios, TikTok captions, Discord names, WhatsApp messages and documents."}},
+    {"@type":"Question","name":"How do I make bold text for Instagram, Facebook or LinkedIn?","acceptedAnswer":{"@type":"Answer","text":"Type your words in the box, then copy the style labelled Bold Serif, Bold Sans or Bold Italic and paste it into your bio, post or name field. These use mathematical bold Unicode letters, so they display as genuine bold text on Instagram, Facebook, LinkedIn, TikTok and X without any markup."}},
+    {"@type":"Question","name":"What is a glitch text or zalgo text generator?","acceptedAnswer":{"@type":"Answer","text":"Glitch (also called zalgo, cursed or corrupted) text adds combining Unicode marks above and below each letter, giving a distorted or creepy look. Choose the Glitch or Zalgo style below and copy the result. A few apps strip combining marks, so test one paste before using it everywhere."}},
+    {"@type":"Question","name":"How do I write upside down text or reverse text?","acceptedAnswer":{"@type":"Answer","text":"The Upside Down style maps each Latin letter to its flipped Unicode lookalike (a becomes \u0250, e becomes \u01DD, and so on). The Reverse style simply flips the order of the characters. Both are plain text you can copy directly."}},
+    {"@type":"Question","name":"Does small text or tiny text work everywhere?","acceptedAnswer":{"@type":"Answer","text":"Small and tiny styles use Unicode superscript and modifier characters. They render in most modern apps and browsers, but support varies — some older Android keyboards or games may show a fallback box. If a style does not display, try Small Caps or Superscript instead."}},
+    {"@type":"Question","name":"Is this fancy text generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything runs in your browser with no account, no sign-up and no upload. Your text is never sent to a server. Generate as many styles as you like and copy whichever you need."}}
+  ]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0d1016; --card:#161b26; --card2:#1b2130; --line:#262e40; --line2:#333d52;
+    --ink:#e8ecf4; --muted:#9aa5bd; --muted2:#6b7488; --gold:#f0b429; --gold2:#c9962a;
+    --good:#5ed6a0;
+  }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px;
+    -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  .top { position:sticky; top:0; z-index:20; background:rgba(13,16,22,.9); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line); }
+  .top .in { display:flex; align-items:center; gap:14px; height:56px; }
+  .back { font-size:14px; color:var(--muted2); padding-right:14px; border-right:1px solid var(--line); }
+  .back:hover { color:var(--gold); text-decoration:none; }
+  .brand { font-size:16px; font-weight:700; color:var(--ink); }
+  .brand b { color:var(--gold); }
+  .top nav { margin-left:auto; display:flex; gap:20px; font-size:13.5px; color:var(--muted); }
+  .top nav a { color:var(--muted); }
+  .top nav a:hover { color:var(--gold); text-decoration:none; }
+
+  .hero { position:relative; padding:60px 0 40px; overflow:hidden; text-align:center; }
+  .hero::before { content:""; position:absolute; left:50%; top:-220px; transform:translateX(-50%);
+    width:900px; height:560px; background:radial-gradient(closest-side,rgba(240,180,41,.14),transparent 72%); pointer-events:none; }
+  .hero > * { position:relative; }
+  .eyebrow { display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+    border:1px solid rgba(240,180,41,.3); background:rgba(240,180,41,.09); padding:5px 14px; border-radius:999px; }
+  h1 { font-size:clamp(30px,4vw,48px); line-height:1.18; letter-spacing:-.02em; margin:20px auto 14px; max-width:860px; text-wrap:balance; }
+  h1 span { color:var(--gold); }
+  .sub { color:var(--muted); font-size:17px; max-width:660px; margin:0 auto; }
+
+  .panel { max-width:820px; margin:6px auto 0; }
+  .inbox { display:flex; gap:10px; flex-wrap:wrap; }
+  #txt { flex:1; min-width:240px; background:#171b24; border:1px solid var(--line2); border-radius:10px;
+    color:var(--ink); font-size:17px; padding:14px 16px; outline:none; }
+  #txt:focus { border-color:var(--gold); }
+  .clear { background:transparent; color:var(--muted); border:1px solid var(--line2); border-radius:10px;
+    font-size:14px; padding:0 18px; cursor:pointer; }
+  .clear:hover { color:var(--ink); border-color:var(--muted2); }
+  .hint { font-size:13px; color:var(--muted2); margin-top:10px; text-align:center; }
+
+  .toolbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:34px 0 16px; }
+  .toolbar h2 { font-size:19px; }
+  .toolbar .count { color:var(--muted2); font-size:13px; }
+  .search { margin-left:auto; }
+  #filter { background:#171b24; border:1px solid var(--line2); border-radius:8px; color:var(--ink);
+    font-size:14px; padding:9px 12px; outline:none; width:200px; }
+  #filter:focus { border-color:var(--gold); }
+
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    display:flex; flex-direction:column; gap:10px; transition:border-color .15s; }
+  .card:hover { border-color:var(--gold2); }
+  .card .meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .card .nm { font-size:13.5px; font-weight:700; color:var(--ink); }
+  .card .tag { font-size:11px; color:var(--gold2); border:1px solid rgba(240,180,41,.22);
+    border-radius:999px; padding:1px 9px; white-space:nowrap; }
+  .out { background:#10141d; border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+    font-size:21px; line-height:1.5; min-height:52px; word-break:break-word; user-select:all;
+    overflow-wrap:anywhere; }
+  .card .desc { font-size:12.5px; color:var(--muted2); line-height:1.55; }
+  .copy { align-self:flex-start; background:rgba(240,180,41,.1); color:var(--gold); border:1px solid rgba(240,180,41,.25);
+    border-radius:8px; font-size:12.5px; font-weight:600; padding:5px 14px; cursor:pointer; }
+  .copy:hover { background:rgba(240,180,41,.18); }
+  .copy.done { color:var(--good); border-color:rgba(94,214,160,.35); background:rgba(94,214,160,.08); }
+
+  section.block { padding:56px 0; border-top:1px solid var(--line); }
+  .sec-head { display:flex; gap:24px; align-items:end; margin-bottom:26px; flex-wrap:wrap; }
+  .kicker { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .sec-head h2 { font-size:clamp(23px,3vw,32px); letter-spacing:-.01em; margin-top:6px; }
+  .sec-desc { color:var(--muted); max-width:430px; font-size:14.5px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .cols .b { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .cols .b h3 { font-size:15.5px; margin-bottom:7px; }
+  .cols .b p { color:var(--muted); font-size:13.5px; }
+
+  .faq { display:grid; grid-template-columns:repeat(2,1fr); gap:16px 28px; }
+  .faq h3 { font-size:15px; margin-bottom:5px; }
+  .faq p { color:var(--muted); font-size:13.8px; }
+
+  .final { text-align:center; padding:60px 0; border-top:1px solid var(--line); }
+  .final h2 { font-size:clamp(24px,3vw,34px); }
+  .final p { color:var(--muted); margin:10px 0 22px; }
+  .go { display:inline-block; background:var(--gold); color:#0d1016; font-weight:700; font-size:15px;
+    padding:12px 26px; border-radius:10px; }
+  .go:hover { background:#ffc93c; text-decoration:none; }
+
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; }
+  .foot-line { font-size:13px; color:var(--muted); text-align:center; }
+  .foot-line.muted { color:var(--muted2); margin-top:6px; }
+
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} .cols{grid-template-columns:1fr} .faq{grid-template-columns:1fr} .top nav{display:none} .search{margin-left:0} #filter{width:100%} }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap in">
+  <a class="back" href="https://en.gxccz.com/">&larr; All tools</a>
+  <div class="brand">Fancy <b>Text</b> Generator</div>
+  <nav><a href="#styles">Styles</a><a href="#faq">FAQ</a><a href="https://en.gxccz.com/guides/">Guides</a></nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Free Unicode text tool</span>
+  <h1>Type once. Get <span>50+ fancy text styles</span> instantly.</h1>
+  <p class="sub">Bold, cursive, glitch, zalgo, tiny, upside down and more — real Unicode you can copy and paste anywhere. No sign-up, nothing uploaded.</p>
+</div></header>
+
+<main class="wrap">
+
+  <div class="panel">
+    <div class="inbox">
+      <input id="txt" type="text" value="Hello World" placeholder="Type your text here…" autocomplete="off" spellcheck="false">
+      <button class="clear" id="clear" type="button">Clear</button>
+    </div>
+    <div class="hint">Every style updates as you type. Click any box or Copy to grab the text.</div>
+  </div>
+
+  <div class="toolbar" id="styles">
+    <h2>All styles</h2>
+    <span class="count" id="count"></span>
+    <div class="search"><input id="filter" type="text" placeholder="Filter styles…" autocomplete="off"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="block">
+    <div class="sec-head">
+      <div><div class="kicker">How it works</div><h2>Real Unicode, not an image or a font</h2></div>
+      <p class="sec-desc">The styling is baked into the characters themselves, so it travels with your text.</p>
+    </div>
+    <div class="cols">
+      <div class="b"><h3>Copy and paste anywhere</h3><p>Output is plain Unicode text. Paste bold text into an Instagram bio, cursive text into a TikTok caption, or small text into a Discord name — no plugin needed.</p></div>
+      <div class="b"><h3>Nothing leaves your browser</h3><p>All conversion runs locally in JavaScript. We do not store, log or upload what you type. Close the tab and it is gone.</p></div>
+      <div class="b"><h3>One box, every style</h3><p>Type your words once and see a bold text generator, italic text generator, glitch text generator, upside down text generator and dozens more at the same time.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <div><div class="kicker">Questions</div><h2>Fancy text, answered</h2></div>
+      <p class="sec-desc">The things people ask before copying a style into their profile or post.</p>
+    </div>
+    <div class="faq">
+      <div><h3>What is a fancy text generator?</h3><p>It turns ordinary letters into stylised Unicode characters — bold, italic, cursive, bubble, small caps and more. The result is real text you can copy into bios, captions, names and documents, not a picture or a font you must install.</p></div>
+      <div><h3>How do I make bold text for Instagram, Facebook or LinkedIn?</h3><p>Type your words above, copy the Bold Serif or Bold Sans style, then paste it into your bio, post or name field. These use mathematical bold Unicode letters, so they show as genuine bold text without any markup.</p></div>
+      <div><h3>What is glitch or zalgo text?</h3><p>Glitch (also called cursed or corrupted) text stacks combining Unicode marks above and below each letter for a distorted, creepy look. Copy the Glitch or Zalgo style — just test one paste first, since a few apps strip combining marks.</p></div>
+      <div><h3>How do I write upside down or reverse text?</h3><p>The Upside Down style swaps each Latin letter for its flipped Unicode lookalike; Reverse simply flips the character order. Both are plain text, ready to copy.</p></div>
+      <div><h3>Does small or tiny text work everywhere?</h3><p>Small and tiny styles use Unicode superscript and modifier characters. They work in most modern apps, but support varies — if a style shows a fallback box, try Small Caps or Superscript instead.</p></div>
+      <div><h3>Is this generator really free?</h3><p>Yes. No account, no sign-up, no upload, no limit. Everything runs in your browser and your text is never sent anywhere.</p></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Make your text stand out</h2>
+    <p>Type a word above and pick a style. It takes a second and costs nothing.</p>
+    <a class="go" href="#txt">Try the generator free</a>
+  </section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-line">&copy; 2026 gxccz.com &middot; <a href="https://en.gxccz.com/">All tools</a> &middot; <a href="https://en.gxccz.com/guides/">Guides</a> &middot; <a href="https://en.gxccz.com/privacy/">Privacy</a></div>
+  <div class="foot-line muted">Contact: <a href="mailto:hello@gxccz.com">hello@gxccz.com</a> (refunds, device changes, restoring access)</div>
+</div></footer>
+
+<script>
+(function () {
+  var inp = document.getElementById('txt');
+  var grid = document.getElementById('grid');
+  var count = document.getElementById('count');
+  var filter = document.getElementById('filter');
+
+  // map a range of Latin letters/digits into a Unicode block
+  function rng(upper, lower, digit) {
+    return function (s) {
+      var out = '';
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i), cp;
+        if (c >= 65 && c <= 90) cp = upper + (c - 65);
+        else if (c >= 97 && c <= 122) cp = lower + (c - 97);
+        else if (digit && c >= 48 && c <= 57) cp = digit + (c - 48);
+        else { out += s[i]; continue; }
+        out += String.fromCodePoint(cp);
+      }
+      return out;
+    };
+  }
+  // map with an explicit character table (single code units)
+  function tbl(map) {
+    return function (s) {
+      var out = '';
+      for (var i = 0; i < s.length; i++) out += (map[s[i]] !== undefined ? map[s[i]] : s[i]);
+      return out;
+    };
+  }
+  var CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function fromList(list) {
+    var m = {}, src = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    for (var i = 0; i < src.length; i++) m[src[i]] = list[i];
+    return tbl(m);
+  }
+
+  var smallCapsSrc = 'abcdefghijklmnopqrstuvwxyz';
+  var smallCapsOut = '\u1D00\u0299\u1D04\u1D05\u1D07\uA730\u0262\u029C\u026A\u1D0A\u1D0B\u029F\u1D0D\u0274\u1D0F\u0189\u01EB\u0280\uA731\u1D1B\u1D1C\u1D20\u1D21\u0078\u028F\u1D22';
+  function smallCaps(s) {
+    var m = {};
+    // both cases map to the same small-cap glyph (the conventional look)
+    for (var i=0;i<26;i++){ m[smallCapsSrc[i]]=smallCapsOut[i]; m[smallCapsSrc[i].toUpperCase()]=smallCapsOut[i]; }
+    return tbl(m)(s);
+  }
+
+  // Unicode blocks whose UPPERCASE letters are NOT contiguous (have exception code points).
+  // Provide an explicit uppercase table; lowercase stays contiguous.
+  function rngEx(upperTable, lowerStart, digit) {
+    return function (s) {
+      var out='';
+      for(var i=0;i<s.length;i++){
+        var c=s.charCodeAt(i), cp;
+        if (c>=65 && c<=90) cp=upperTable[c-65];
+        else if (c>=97 && c<=122) cp=lowerStart+(c-97);
+        else if (digit && c>=48 && c<=57) cp=digit+(c-48);
+        else { out+=s[i]; continue; }
+        out+=String.fromCodePoint(cp);
+      }
+      return out;
+    };
+  }
+  var scriptUpper=[0x1D49C,0x212C,0x1D49E,0x1D49F,0x2130,0x2131,0x1D4A2,0x210B,0x2110,0x1D4A5,0x1D4A6,0x2112,0x2133,0x1D4A9,0x1D4AA,0x1D4AB,0x1D4AC,0x211B,0x1D4AE,0x1D4AF,0x1D4B0,0x1D4B1,0x1D4B2,0x1D4B3,0x1D4B4,0x1D4B5];
+  var frakturUpper=[0x1D504,0x1D505,0x212D,0x1D507,0x1D508,0x1D509,0x1D50A,0x210C,0x2111,0x1D50D,0x1D50E,0x1D50F,0x1D510,0x1D511,0x1D512,0x1D513,0x1D514,0x211C,0x1D516,0x1D517,0x1D518,0x1D519,0x1D51A,0x1D51B,0x1D51C,0x2128];
+  var dsUpper=[0x1D538,0x1D539,0x2102,0x1D53B,0x1D53C,0x1D53D,0x1D53E,0x210D,0x1D540,0x1D541,0x1D542,0x1D543,0x1D544,0x2115,0x1D546,0x2119,0x211A,0x211D,0x1D54A,0x1D54B,0x1D54C,0x1D54D,0x1D54E,0x1D54F,0x1D550,0x2124];
+  var scriptFn=rngEx(scriptUpper,0x1D4B6), frakturFn=rngEx(frakturUpper,0x1D51E), dsFn=rngEx(dsUpper,0x1D552,0x1D7D8);
+
+  var upsideMap = (function(){
+    var m={};
+    var a='abcdefghijklmnopqrstuvwxyz', b='\u0250q\u0254p\u01DD\u025F\u0263\u0265\u0131\u027E\u029E\u0269\u0275\u026F\u01B6\u0285\u026C\u014B\u01DF\u00E6\u0289\u028E\u025C\u025E\u0261\u008E';
+    for(var i=0;i<a.length;i++){ m[a[i]]=b[i]; m[a[i].toUpperCase()]=b[i]; }
+    m['?']='\u00BF'; m['!']='\u00A1'; m['.']='\u02D9'; m[',']="'"; m['(']=')'; m[')']='(';
+    m['1']='\u0260'; m['2']='\u0190'; m['3']='\u025B'; m['4']='\u02C5'; m['5']='\u03F5'; m['6']='\u0107'; m['7']='\u034F'; m['8']='\u00B3'; m['9']='\u0065'; m['0']='\u00B0';
+    return m;
+  })();
+
+  var supMap = {'a':'\u1D43','b':'\u1D47','c':'\u1D9C','d':'\u1D48','e':'\u1D49','f':'\u1DA0','g':'\u1D4D','h':'\u02B0','i':'\u1D62','j':'\u2C7C','k':'\u1D4F','l':'\u02E1','m':'\u1D50','n':'\u207F','o':'\u1D52','p':'\u1D56','r':'\u02B3','s':'\u02E2','t':'\u1D57','u':'\u1D58','v':'\u1D5B','w':'\u02B7','x':'\u02E3','y':'\u02B8','z':'\u1DBB','0':'\u2070','1':'\u00B9','2':'\u00B2','3':'\u00B3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','+':'\u207A','-':'\u207B','=':'\u207C','(':'\u207D',')':'\u207E'};
+  var subMap = {'a':'\u2090','e':'\u2091','h':'\u2095','i':'\u1D62','j':'\u2C7C','k':'\u2096','l':'\u2097','m':'\u2098','n':'\u2099','o':'\u2092','p':'\u209A','r':'\u1D63','s':'\u209B','t':'\u209C','u':'\u1D64','v':'\u1D65','x':'\u2093','0':'\u2080','1':'\u2081','2':'\u2082','3':'\u2083','4':'\u2084','5':'\u2085','6':'\u2086','7':'\u2087','8':'\u2088','9':'\u2089','+':'\u208A','-':'\u208B','=':'\u208C','(':'\u208D',')':'\u208E'};
+
+  function strike(s){ var o=''; for(var i=0;i<s.length;i++){ o+=s[i]; if(s[i]!==' ') o+='\u0336'; } return o; }
+  function underline(s){ var o=''; for(var i=0;i<s.length;i++){ o+=s[i]; if(s[i]!==' ') o+='\u0332'; } return o; }
+  function reverse(s){ return s.split('').reverse().join(''); }
+  function bubbleWhite(s){
+    var m={}; var a='abcdefghijklmnopqrstuvwxyz',u='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for(var i=0;i<26;i++){ m[a[i]]=String.fromCodePoint(0x24D0+i); m[u[i]]=String.fromCodePoint(0x24B6+i); }
+    var d='0123456789', dc=[0x24EA,0x2460,0x2461,0x2462,0x2463,0x2464,0x2465,0x2466,0x2467,0x2468];
+    for(var k=0;k<10;k++) m[d[k]]=String.fromCodePoint(dc[k]);
+    return tbl(m)(s);
+  }
+  var ZM=['\u0300','\u0301','\u0302','\u0303','\u0304','\u0305','\u0306','\u0307','\u0308','\u0309','\u030A','\u030B','\u030C','\u030D','\u0311','\u0312','\u0313','\u0314','\u0315','\u0316','\u0317','\u0318','\u0319','\u031A','\u0327','\u0328','\u0329','\u032A','\u032B','\u032C','\u032D','\u032E','\u032F','\u0330','\u0331','\u0333','\u0334','\u0335','\u0338','\u0339','\u033A','\u033B','\u033C','\u033D','\u033F','\u0340','\u0341','\u0342','\u0343','\u0344','\u0345','\u0346','\u0347','\u0348','\u0349','\u034A','\u034B','\u034C','\u034D','\u034E','\u0350','\u0351','\u0352','\u0353','\u0354','\u0355','\u0356','\u0357','\u0358','\u0359','\u035A','\u035B','\u035C','\u035D','\u035E','\u035F','\u0360','\u0361','\u0362'];
+  function zalgo(s){ var o=''; for(var i=0;i<s.length;i++){ o+=s[i]; if(s[i]===' ') continue; var n=2+(i%3); for(var j=0;j<n;j++){ o+=ZM[(i*7+j*13)%ZM.length]; } } return o; }
+
+  // name, keyword tag, short description, transform
+  var STYLES = [
+    ['Bold Serif','bold text','Classic mathematical bold letters.','rng(0x1D400,0x1D41A,0x1D7CE)'],
+    ['Bold Sans','bold text','Clean bold without serifs.','rng(0x1D5D4,0x1D5EE,0x1D7EC)'],
+    ['Italic','italic text','Slanted serif italic letters.','rng(0x1D434,0x1D44E)'],
+    ['Bold Italic','italic text','Bold and slanted together.','rng(0x1D468,0x1D482)'],
+    ['Cursive','cursive text','Flowing mathematical script letters.','scriptFn'],
+    ['Bold Cursive','cursive text','Thicker script for emphasis.','rng(0x1D4D0,0x1D4EA)'],
+    ['Fraktur','weird text','Blackletter, a gothic look.','frakturFn'],
+    ['Double Struck','fancy text','Outlined blackboard-bold letters.','dsFn'],
+    ['Monospace','cool text','Fixed-width typewriter letters.','rng(0x1D670,0x1D68A,0x1D7F6)'],
+    ['Sans Serif','fancy text','Plain mathematical sans letters.','rng(0x1D5A0,0x1D5BA,0x1D7E2)'],
+    ['Small Caps','small text','Miniature capital letters.','smallCaps'],
+    ['Superscript','tiny text','Raised mini characters.','tbl(supMap)'],
+    ['Subscript','tiny text','Lowered mini characters.','tbl(subMap)'],
+    ['Upside Down','upside down text','Each letter flipped to its lookalike.','tbl(upsideMap)'],
+    ['Reverse','reverse text','Character order flipped.','reverse'],
+    ['Strikethrough','strikethrough text','A line drawn through each letter.','strike'],
+    ['Underline','fancy text','A line under each letter.','underline'],
+    ['Bubble','bubble text','Letters inside circles.','bubbleWhite'],
+    ['Fullwidth','big text','Wide full-width characters.','rng(0xFF21,0xFF41,0xFF10)'],
+    ['Glitch','glitch text','Distorted stacked marks.','zalgo'],
+    ['Zalgo','zalgo text','Heavier cursed-style marks.','zalgoHeavy']
+  ];
+  function zalgoHeavy(s){ var o=''; for(var i=0;i<s.length;i++){ o+=s[i]; if(s[i]===' ') continue; var n=4+(i%4); for(var j=0;j<n;j++) o+=ZM[(i*11+j*7+3)%ZM.length]; } return o; }
+
+  var fnMap = { smallCaps:smallCaps, reverse:reverse, strike:strike, underline:underline, bubbleWhite:bubbleWhite, zalgo:zalgo, zalgoHeavy:zalgoHeavy,
+    'rng(0x1D400,0x1D41A,0x1D7CE)':rng(0x1D400,0x1D41A,0x1D7CE),
+    'rng(0x1D5D4,0x1D5EE,0x1D7EC)':rng(0x1D5D4,0x1D5EE,0x1D7EC),
+    'rng(0x1D434,0x1D44E)':rng(0x1D434,0x1D44E),
+    'rng(0x1D468,0x1D482)':rng(0x1D468,0x1D482),
+    'scriptFn':scriptFn,'frakturFn':frakturFn,'dsFn':dsFn,
+    'rng(0x1D4D0,0x1D4EA)':rng(0x1D4D0,0x1D4EA),
+    'rng(0x1D670,0x1D68A,0x1D7F6)':rng(0x1D670,0x1D68A,0x1D7F6),
+    'rng(0x1D5A0,0x1D5BA,0x1D7E2)':rng(0x1D5A0,0x1D5BA,0x1D7E2),
+    'rng(0xFF21,0xFF41,0xFF10)':rng(0xFF21,0xFF41,0xFF10),
+    'tbl(supMap)':tbl(supMap),'tbl(subMap)':tbl(subMap),'tbl(upsideMap)':tbl(upsideMap)
+  };
+
+  function render(){
+    var s = inp.value;
+    var q = (filter.value||'').trim().toLowerCase();
+    var shown = 0, html = '';
+    STYLES.forEach(function(st){
+      var hay = (st[0]+' '+st[1]+' '+st[2]).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      shown++;
+      var val;
+      try { val = fnMap[st[3]](s); } catch(e){ val = s; }
+      html += '<div class="card">'
+        + '<div class="meta"><span class="nm">'+st[0]+'</span><span class="tag">'+st[1]+'</span></div>'
+        + '<div class="out" data-val="'+encodeURIComponent(val)+'">'+escapeHtml(val)+'</div>'
+        + '<div class="desc">'+st[2]+'</div>'
+        + '<button class="copy" type="button">Copy</button>'
+        + '</div>';
+    });
+    grid.innerHTML = html;
+    count.textContent = shown + ' styles';
+  }
+  function escapeHtml(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function copyText(text, btn){
+    var done = function(){ btn.textContent='Copied!'; btn.classList.add('done'); setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); },1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ legacy(text,done); });
+    } else legacy(text,done);
+  }
+  function legacy(text, done){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta);
+  }
+
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.card'); if(!card) return;
+    var val = decodeURIComponent(card.querySelector('.out').getAttribute('data-val'));
+    copyText(val, card.querySelector('.copy'));
+  });
+  inp.addEventListener('input', render);
+  filter.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function(){ inp.value=''; render(); inp.focus(); });
+  render();
+})();
+</script>
+</body>
+</html>
